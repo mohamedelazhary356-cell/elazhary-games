@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>لعبة تركيب جسم الحشرات البالغة — مغامرة الغابة تركيب جسم الحشرات البالغة</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg1:#fdf3e3; --bg2:#ffe3ec; --bg3:#dff6f0;
+    --surface:#ffffff; --surface2:#fff7ea;
+    --ink:#26304d; --ink-soft:#5b6584;
+    --line:#f0ddc4;
+    --coral:#ff5d73; --coral-dark:#e63e57;
+    --teal:#0fb5a3; --teal-dark:#078a7c;
+    --sun:#ffb703; --sun-dark:#e08e00;
+    --grape:#7c5cff; --sky:#2ea8ff;
+    --good:#12b76a; --good-bg:#dcf7e8;
+    --bad:#f04438; --bad-bg:#ffe1de;
+    --shadow:0 14px 34px rgba(120,72,20,.16);
+    --track:#ffe9c9; --track-line:#f5cf96;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg1:#141a33; --bg2:#221640; --bg3:#0d2b33;
+      --surface:#1f2747; --surface2:#27315a;
+      --ink:#f4f1ff; --ink-soft:#b9c0e0;
+      --line:#39437a;
+      --shadow:0 14px 34px rgba(0,0,0,.45);
+      --track:#2a3464; --track-line:#46539c;
+      --good-bg:#0d3d2a; --bad-bg:#4d1a24;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Tajawal",system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 52%,var(--bg3) 100%);
+    background-attachment:fixed;
+    min-height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif}
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+  /* floating background bubbles */
+  .bubbles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .bubble{position:absolute;border-radius:50%;opacity:.35;animation:floatUp linear infinite}
+  @keyframes floatUp{from{transform:translateY(12vh)}to{transform:translateY(-115vh)}}
+  @media (prefers-reduced-motion: reduce){
+    .bubble{animation:none}
+    *{animation-duration:.001s !important;transition-duration:.001s !important}
+  }
+
+  .wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:14px 14px 34px}
+  .screen{display:none}
+  .screen.active{display:block;animation:screenIn .45s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes screenIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .brand-chip{
+    display:inline-flex;align-items:center;gap:8px;background:var(--surface);
+    border:2px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;
+    font-weight:800;font-size:.86rem;box-shadow:var(--shadow);
+  }
+  .brand-chip .dot{width:12px;height:12px;border-radius:50%;background:var(--coral);box-shadow:-16px 0 0 var(--sun),-32px 0 0 var(--teal);margin-inline-end:32px}
+  .icon-btn{
+    width:46px;height:46px;border-radius:14px;border:2px solid var(--line);
+    background:var(--surface);color:var(--ink);display:grid;place-items:center;
+    box-shadow:var(--shadow);transition:transform .15s;
+  }
+  .icon-btn:active{transform:scale(.92)}
+  .icon-btn svg{width:24px;height:24px}
+
+  /* ---------- start screen ---------- */
+  .hero{text-align:center;padding:8px 4px 2px}
+  .hero-mascots{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-bottom:2px}
+  .hero-mascots .mascot{width:104px;height:104px;animation:bob 2.2s ease-in-out infinite}
+  .hero-mascots .mascot:nth-child(2){width:88px;height:88px;animation-delay:.35s}
+  .hero-mascots .mascot:nth-child(3){animation-delay:.7s}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+  .hero h1{
+    margin:2px 0 0;font-size:clamp(2.6rem,9vw,4.4rem);line-height:1.05;font-weight:800;
+    background:linear-gradient(90deg,var(--coral),var(--sun-dark),var(--teal-dark));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 0 rgba(0,0,0,.06));
+  }
+  .hero .sub{margin:4px 0 0;font-size:clamp(1rem,3.6vw,1.25rem);font-weight:800;color:var(--ink-soft)}
+  .hero .tag{margin:8px auto 0;max-width:560px;font-size:1.02rem;line-height:1.75;color:var(--ink-soft);font-weight:500}
+
+  .card{
+    background:var(--surface);border:2px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow);padding:20px;margin-top:18px;
+  }
+  .journey{display:flex;justify-content:space-between;gap:4px;margin:2px 0 4px;position:relative}
+  .journey::before{content:"";position:absolute;top:21px;inset-inline:8%;border-top:4px dashed var(--track-line);z-index:0}
+  .journey .stop{position:relative;z-index:1;text-align:center;flex:1;min-width:0}
+  .journey .stop .node{
+    width:42px;height:42px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
+    font-family:"Baloo Bhaijaan 2";font-weight:800;font-size:1.05rem;color:#fff;
+    border:3px solid var(--surface);box-shadow:0 6px 14px rgba(0,0,0,.18);
+  }
+  .journey .stop span{display:block;margin-top:5px;font-size:.72rem;font-weight:800;color:var(--ink-soft);line-height:1.3}
+  .stop:nth-child(1) .node{background:var(--coral)} .stop:nth-child(2) .node{background:var(--sun-dark)}
+  .stop:nth-child(3) .node{background:var(--grape)} .stop:nth-child(4) .node{background:var(--sky)}
+  .stop:nth-child(5) .node{background:var(--teal)} .stop:nth-child(6) .node{background:var(--coral-dark)}
+
+  .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .rule{background:var(--surface2);border:2px dashed var(--line);border-radius:18px;padding:12px 8px;text-align:center}
+  .rule b{display:block;font-family:"Baloo Bhaijaan 2";font-size:1.35rem;line-height:1.1}
+  .rule small{font-weight:800;color:var(--ink-soft);font-size:.8rem}
+  .rule:nth-child(1) b{color:var(--coral-dark)} .rule:nth-child(2) b{color:var(--sun-dark)} .rule:nth-child(3) b{color:var(--teal-dark)}
+
+  .mode-label{font-family:"Baloo Bhaijaan 2";font-weight:700;font-size:1.15rem;margin:20px 0 10px}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mode{
+    border:3px solid var(--line);background:var(--surface2);border-radius:20px;padding:16px 12px;
+    text-align:center;color:var(--ink);transition:transform .15s,border-color .15s,background .15s;
+  }
+  .mode .m-mascots{display:flex;justify-content:center;gap:2px}
+  .mode .m-mascots svg{width:52px;height:52px}
+  .mode b{display:block;font-family:"Baloo Bhaijaan 2";font-size:1.2rem;margin-top:6px}
+  .mode small{color:var(--ink-soft);font-weight:700;line-height:1.5;display:block}
+  .mode.selected{border-color:var(--teal);background:var(--good-bg);transform:translateY(-3px)}
+  .mode:active{transform:scale(.97)}
+
+  .names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .names.solo{grid-template-columns:1fr}
+  .names label{font-weight:800;font-size:.92rem;display:block}
+  .names input{
+    width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:2px solid var(--line);
+    background:var(--surface2);color:var(--ink);font-family:inherit;font-size:1.05rem;font-weight:700;
+  }
+  .names input::placeholder{color:var(--ink-soft);opacity:.75}
+
+  .big-btn{
+    display:block;width:100%;margin-top:20px;border:none;border-radius:20px;padding:17px;
+    font-family:"Baloo Bhaijaan 2";font-size:1.5rem;font-weight:800;color:#fff;
+    background:linear-gradient(180deg,#ff7a8c,var(--coral) 55%,var(--coral-dark));
+    box-shadow:0 8px 0 #b02a40,0 18px 30px rgba(230,62,87,.35);
+    transition:transform .12s,box-shadow .12s;
+  }
+  .big-btn:active{transform:translateY(6px);box-shadow:0 2px 0 #b02a40}
+  .big-btn.teal{background:linear-gradient(180deg,#2ad4c0,var(--teal) 55%,var(--teal-dark));box-shadow:0 8px 0 #056356,0 18px 30px rgba(15,181,163,.35)}
+  .big-btn.teal:active{box-shadow:0 2px 0 #056356}
+  .ghost-btn{
+    display:block;width:100%;margin-top:12px;border:3px solid var(--line);border-radius:20px;padding:14px;
+    font-family:"Baloo Bhaijaan 2";font-size:1.15rem;font-weight:700;color:var(--ink);background:var(--surface);
+  }
+  .credit{text-align:center;margin-top:18px;font-weight:800;color:var(--ink-soft);font-size:.9rem;letter-spacing:.02em}
+  .credit b{color:var(--ink)}
+
+  /* ---------- game screen ---------- */
+  .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .hud .chip{
+    background:var(--surface);border:2px solid var(--line);border-radius:16px;
+    padding:8px 6px;text-align:center;box-shadow:var(--shadow);min-width:0;
+  }
+  .hud .chip small{display:block;font-size:.7rem;font-weight:800;color:var(--ink-soft)}
+  .hud .chip b{font-family:"Baloo Bhaijaan 2";font-size:1.22rem;line-height:1.15;display:block;white-space:nowrap}
+  .hearts{letter-spacing:2px;font-size:1rem !important}
+  .hearts .lost{opacity:.22;filter:grayscale(1)}
+  .streak-on{color:var(--coral-dark)}
+
+  .race-card{background:var(--surface);border:2px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:14px 16px 10px;margin-bottom:12px}
+  .stage-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .stage-name{font-family:"Baloo Bhaijaan 2";font-weight:800;font-size:1.18rem}
+  .stage-name .pill{background:var(--grape);color:#fff;border-radius:999px;padding:2px 12px;font-size:.85rem;margin-inline-end:6px;vertical-align:2px}
+  .q-count{font-weight:800;color:var(--ink-soft);font-size:.92rem}
+  .stage-dots{display:flex;gap:5px}
+  .stage-dots i{width:26px;height:9px;border-radius:99px;background:var(--track);border:1px solid var(--track-line);display:block}
+  .stage-dots i.done{background:var(--teal);border-color:var(--teal)}
+  .stage-dots i.now{background:var(--sun);border-color:var(--sun-dark);animation:pulseDot 1s ease-in-out infinite}
+  @keyframes pulseDot{50%{transform:scaleY(1.5)}}
+
+  .lane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 2px 4px}
+  .lane-label{font-size:.88rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lane-score{font-size:.82rem;font-weight:900;color:var(--ink-soft);white-space:nowrap}
+  .lane{position:relative;height:60px;border-radius:16px;background:var(--track);margin-bottom:6px;overflow:hidden}
+  .lane::before{content:"";position:absolute;inset-inline:14px;top:50%;border-top:4px dashed var(--track-line)}
+  .lane .finish{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);font-size:1.5rem;z-index:1}
+  .token{
+    position:absolute;top:50%;width:52px;height:52px;z-index:2;
+    transform:translateY(-50%);transition:right .75s cubic-bezier(.3,1.4,.4,1);
+  }
+  .token svg{width:100%;height:100%;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 5px 6px rgba(0,0,0,.22))}
+  .token.hop svg{animation:hop .7s cubic-bezier(.3,1.6,.4,1)}
+  @keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-20px) rotate(-8deg) scale(1.12)}100%{transform:translateY(0)}}
+  .token.shake svg{animation:shake .5s ease-in-out}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(6px) rotate(5deg)}75%{transform:translateX(-6px) rotate(-5deg)}}
+
+  .timer-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .timer-num{
+    font-family:"Baloo Bhaijaan 2";font-weight:800;font-size:1.5rem;width:58px;height:58px;flex:none;
+    display:grid;place-items:center;border-radius:50%;background:var(--surface);
+    border:4px solid var(--teal);box-shadow:var(--shadow);transition:border-color .3s,color .3s;
+  }
+  .timer-num.warn{border-color:var(--sun);color:var(--sun-dark)}
+  .timer-num.danger{border-color:var(--bad);color:var(--bad);animation:pulseDot .5s ease-in-out infinite}
+  .timer-bar{flex:1;height:20px;border-radius:99px;background:var(--surface);border:2px solid var(--line);overflow:hidden;box-shadow:inset 0 2px 5px rgba(0,0,0,.08)}
+  .timer-fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#37e0b0);transition:width .1s linear,background .3s}
+  .timer-fill.warn{background:linear-gradient(90deg,var(--sun),#ffd166)}
+  .timer-fill.danger{background:linear-gradient(90deg,var(--bad),#ff7a6b)}
+  .turn-banner{
+    text-align:center;font-family:"Baloo Bhaijaan 2";font-weight:800;font-size:1.15rem;
+    margin-bottom:10px;min-height:1.5em;
+  }
+  .turn-banner .who{color:var(--coral-dark)}
+  .turn-banner .who.p2{color:var(--sun-dark)}
+
+  .q-card{background:var(--surface);border:2px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:22px 20px}
+  .q-text{font-family:"Baloo Bhaijaan 2";font-size:clamp(1.35rem,5vw,1.8rem);font-weight:700;line-height:1.55;margin:0 0 18px;text-align:center}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{
+    border:3px solid var(--line);background:var(--surface2);color:var(--ink);
+    border-radius:18px;padding:16px 14px;font-size:1.08rem;font-weight:800;line-height:1.5;
+    display:flex;align-items:center;gap:10px;text-align:right;
+    transition:transform .13s,border-color .13s,background .13s;min-height:64px;
+  }
+  .opt .letter{
+    flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;
+    font-family:"Baloo Bhaijaan 2";font-weight:800;font-size:1.05rem;
+  }
+  .opt:nth-child(1) .letter{background:var(--coral)} .opt:nth-child(2) .letter{background:var(--sky)}
+  .opt:nth-child(3) .letter{background:var(--sun-dark)} .opt:nth-child(4) .letter{background:var(--grape)}
+  .opt:not(:disabled):hover{transform:translateY(-3px);border-color:var(--teal)}
+  .opt:not(:disabled):active{transform:scale(.97)}
+  .opt:disabled{cursor:default;opacity:.85}
+  .opt.correct{background:var(--good-bg);border-color:var(--good);animation:popIn .45s cubic-bezier(.2,1.6,.4,1);opacity:1}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad);animation:shake .5s ease-in-out;opacity:1}
+  .opt.dim{opacity:.45}
+  @keyframes popIn{0%{transform:scale(.92)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+  .feedback{display:none;margin-top:16px;border-radius:18px;padding:15px 17px;line-height:1.75;font-weight:700}
+  .feedback.show{display:block;animation:screenIn .35s ease}
+  .feedback.good{background:var(--good-bg);border:2px solid var(--good)}
+  .feedback.bad{background:var(--bad-bg);border:2px solid var(--bad)}
+  .feedback .f-title{font-family:"Baloo Bhaijaan 2";font-size:1.25rem;font-weight:800;display:block}
+  .feedback .points{color:var(--teal-dark);font-weight:900}
+  .next-btn{display:none}
+  .next-btn.show{display:block;animation:screenIn .35s ease}
+
+  /* ---------- stage overlay ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:18px;
+    background:rgba(20,16,50,.55);backdrop-filter:blur(4px);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .overlay.show{display:grid}
+  .overlay-card{
+    background:var(--surface);border:3px solid var(--line);border-radius:30px;box-shadow:var(--shadow);
+    max-width:480px;width:100%;text-align:center;padding:30px 24px;
+    animation:popIn .5s cubic-bezier(.2,1.5,.4,1);
+  }
+  .overlay-card .ov-emoji{font-size:3.4rem;line-height:1;display:block;animation:bob 1.8s ease-in-out infinite}
+  .overlay-card h2{margin:10px 0 4px;font-size:1.9rem;font-weight:800}
+  .overlay-card p{margin:6px 0;color:var(--ink-soft);font-weight:700;line-height:1.75}
+  .ov-stars{font-size:2.2rem;letter-spacing:6px;margin:8px 0 2px}
+  .ov-stars .off{opacity:.22;filter:grayscale(1)}
+
+  /* ---------- end screen ---------- */
+  .end-hero{text-align:center;padding-top:6px}
+  .trophy{width:150px;height:150px;margin:0 auto;animation:bob 2.4s ease-in-out infinite}
+  .end-hero h2{margin:6px 0 0;font-size:clamp(2rem,8vw,3.2rem);font-weight:800;line-height:1.2}
+  .end-hero .winner-line{font-size:1.15rem;font-weight:800;color:var(--ink-soft);margin-top:4px;line-height:1.7}
+  .big-stars{font-size:3.2rem;letter-spacing:10px;margin:10px 0 0;line-height:1}
+  .big-stars .off{opacity:.2;filter:grayscale(1)}
+  .big-stars .on{display:inline-block;animation:starPop .6s cubic-bezier(.2,1.8,.4,1) both}
+  .big-stars .on:nth-child(2){animation-delay:.25s}.big-stars .on:nth-child(3){animation-delay:.5s}
+  @keyframes starPop{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(0)}}
+  .rank{display:inline-block;margin-top:10px;background:linear-gradient(90deg,var(--sun),#ffd166);color:#6b4400;
+    font-family:"Baloo Bhaijaan 2";font-weight:800;font-size:1.15rem;border-radius:999px;padding:7px 22px;
+    box-shadow:0 8px 20px rgba(255,183,3,.4)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+  .stat{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 6px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{font-family:"Baloo Bhaijaan 2";font-size:1.55rem;display:block;line-height:1.15}
+  .stat small{font-weight:800;color:var(--ink-soft);font-size:.78rem}
+  .versus{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-top:14px}
+  .vs-card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:16px 10px;text-align:center;box-shadow:var(--shadow)}
+  .vs-card.winner{border-color:var(--sun);background:var(--surface2)}
+  .vs-card svg{width:64px;height:64px}
+  .vs-card b{display:block;font-family:"Baloo Bhaijaan 2";font-size:1.15rem;margin-top:4px;word-break:break-word}
+  .vs-card .vs-score{font-family:"Baloo Bhaijaan 2";font-size:1.7rem;font-weight:800}
+  .vs-card small{font-weight:800;color:var(--ink-soft)}
+  .vs-mid{align-self:center;font-family:"Baloo Bhaijaan 2";font-weight:800;font-size:1.3rem;color:var(--coral-dark)}
+
+  .review{margin-top:18px}
+  .review h3{font-size:1.35rem;margin:0 0 12px}
+  .review-item{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:15px 17px;margin-bottom:10px;line-height:1.75}
+  .review-item .rq{font-weight:900}
+  .review-item .ra{color:var(--teal-dark);font-weight:900}
+  .review-item .re{color:var(--ink-soft);font-weight:600}
+  .perfect{background:var(--good-bg);border:2px solid var(--good);border-radius:18px;padding:16px;text-align:center;font-weight:900;font-size:1.1rem}
+
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+  .confetti i{position:absolute;top:-16px;width:10px;height:16px;border-radius:3px;display:block}
+
+  @media (max-width:560px){
+    .options{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .hud{grid-template-columns:repeat(4,1fr);gap:6px}
+    .hud .chip b{font-size:1.02rem}
+    .hearts{font-size:.82rem !important}
+    .rules{gap:7px}.rule b{font-size:1.12rem}
+    .journey .stop span{font-size:.62rem}
+    .journey .stop .node{width:36px;height:36px;font-size:.95rem}
+    .journey::before{top:18px}
+    .hero-mascots .mascot{width:82px;height:82px}
+    .hero-mascots .mascot:nth-child(2){width:70px;height:70px}
+    .lane{height:58px}.token{width:46px;height:46px}
+    .names{grid-template-columns:1fr}
+    .modes{gap:9px}.mode b{font-size:1.05rem}
+  }
+</style>
+<style>:root{--bg1:#e6f9e9;--bg2:#fdf6e3;--bg3:#e0f5f2;--coral:#16a34a;--coral-dark:#16a34a;--teal:#e08e00;--teal-dark:#e08e00;--track:#d9f2df}body::before{content:"🦁 🌴 🐒 🦜 🌿";display:block;text-align:center;font-size:26px;letter-spacing:10px;padding:10px 0 0;opacity:.9}.token{font-size:40px}</style></head>
+<body>
+<div class="bubbles" id="bubbles" aria-hidden="true"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand-chip"><span class="dot"></span>علوم • الصف الرابع الابتدائي</span>
+    <button class="icon-btn" id="soundBtn" aria-label="تشغيل أو كتم الصوت" title="الصوت">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/>
+        <g id="soundWaves"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 6a9 9 0 0 1 0 12"/></g>
+        <g id="soundMute" style="display:none"><path d="M15 9l6 6M21 9l-6 6"/></g>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ============ START ============ -->
+  <section class="screen active" id="screen-start">
+    <div class="hero">
+      <div class="hero-mascots" id="heroMascots" aria-hidden="true"></div>
+      <h1>مغامرة الغابة تركيب جسم الحشرات البالغة</h1>
+      <p class="sub">مغامرة في الغابة مع النملة والفراشة… اكتشف جسم الحشرة واسبق القرد المشاغب!</p>
+      <p class="tag">جاوب بسرعة وبصحة عشان بطلك يجري لقدام ويسبق المنافس. كل إجابة صحيحة تقرّبك من الكأس، وكل إجابة خاطئة تدي المنافس فرصة يسبقك!</p>
+    </div>
+
+    <div class="card">
+      <div class="journey" id="journeyStops" aria-hidden="true"></div>
+      <div class="rules">
+        <div class="rule"><b>١٨ سؤالًا</b><small>من درس تركيب جسم الحشرات البالغة</small></div>
+        <div class="rule"><b>٦ مراحل</b><small>رحلة كاملة</small></div>
+        <div class="rule"><b>١٥ ثانية</b><small>لكل سؤال</small></div>
+      </div>
+
+      <p class="mode-label">اختر طريقة اللعب:</p>
+      <div class="modes" role="group" aria-label="طريقة اللعب">
+        <button class="mode selected" id="modeSolo" aria-pressed="true">
+          <span class="m-mascots" data-mascots="solo"></span>
+          <b>أنا ضد القرد المشاغب</b>
+          <small>العب لوحدك واسابق القرد المشاغب</small>
+        </button>
+        <button class="mode" id="modeDuo" aria-pressed="false">
+          <span class="m-mascots" data-mascots="duo"></span>
+          <b>فريقان</b>
+          <small>تناوبوا الإجابة على نفس الجهاز</small>
+        </button>
+      </div>
+
+      <div class="names solo" id="namesBox">
+        <label id="nameLabel1">اسم البطل
+          <input id="name1" type="text" maxlength="18" placeholder="اكتب اسمك هنا" autocomplete="off" />
+        </label>
+        <label id="nameLabel2" style="display:none">اسم الفريق الثاني
+          <input id="name2" type="text" maxlength="18" placeholder="اكتب اسم الفريق" autocomplete="off" />
+        </label>
+      </div>
+
+      <button class="big-btn" id="startBtn">ابدأ السباق 🏁</button>
+      <p class="credit">إعداد: <b>MR / MOHAMED ELAZHARY</b> • 01123855083</p>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section class="screen" id="screen-game">
+    <div class="hud">
+      <div class="chip"><small>النقاط</small><b id="hudScore">٠</b></div>
+      <div class="chip"><small>القلوب</small><b class="hearts" id="hudHearts">❤️❤️❤️</b></div>
+      <div class="chip"><small>سلسلة الصح</small><b id="hudStreak">٠ 🔥</b></div>
+      <div class="chip"><small>إجابات صحيحة</small><b id="hudCorrect">٠ من ١٨</b></div>
+    </div>
+
+    <div class="race-card">
+      <div class="stage-line">
+        <div class="stage-name"><span class="pill" id="stagePill">المرحلة ١</span><span id="stageName">الفم</span></div>
+        <div class="stage-dots" id="stageDots" aria-hidden="true"></div>
+        <div class="q-count" id="qCount">السؤال ١ من ١٨</div>
+      </div>
+      <div class="lane-head">
+        <span class="lane-label" id="laneLabel1">البطل</span>
+        <span class="lane-score" id="laneScore1">٠ نقطة</span>
+      </div>
+      <div class="lane" id="lane1">
+        <div class="token" id="token1"></div>
+        <span class="finish" aria-hidden="true">🏁</span>
+      </div>
+      <div class="lane-head">
+        <span class="lane-label" id="laneLabel2">القرد المشاغب</span>
+        <span class="lane-score" id="laneScore2">٠ نقطة</span>
+      </div>
+      <div class="lane" id="lane2">
+        <div class="token" id="token2"></div>
+        <span class="finish" aria-hidden="true">🏁</span>
+      </div>
+    </div>
+
+    <p class="turn-banner" id="turnBanner" aria-live="polite"></p>
+
+    <div class="timer-row">
+      <div class="timer-num" id="timerNum">١٥</div>
+      <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+    </div>
+
+    <div class="q-card">
+      <p class="q-text" id="qText"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <button class="big-btn teal next-btn" id="nextBtn">السؤال التالي ←</button>
+    </div>
+    <button class="ghost-btn" id="quitBtn">إنهاء اللعبة والرجوع للبداية</button>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section class="screen" id="screen-end">
+    <div class="end-hero">
+      <div class="trophy" id="trophyBox" aria-hidden="true"></div>
+      <h2 id="endTitle">انتهى السباق!</h2>
+      <p class="winner-line" id="winnerLine"></p>
+      <div class="big-stars" id="bigStars" aria-label="النجوم"></div>
+      <div><span class="rank" id="rankBadge"></span></div>
+    </div>
+
+    <div class="versus" id="versus"></div>
+    <div class="stats" id="stats"></div>
+
+    <div class="review" id="review"></div>
+
+    <button class="big-btn" id="againBtn">العب مرة أخرى 🔁</button>
+    <button class="ghost-btn" id="homeBtn">تغيير طريقة اللعب</button>
+    <p class="credit">إعداد: <b>MR / MOHAMED ELAZHARY</b> • 01123855083</p>
+  </section>
+</div>
+
+<!-- stage overlay -->
+<div class="overlay" id="stageOverlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+  <div class="overlay-card">
+    <span class="ov-emoji" id="ovEmoji">🎉</span>
+    <h2 id="ovTitle">أحسنت!</h2>
+    <div class="ov-stars" id="ovStars"></div>
+    <p id="ovText"></p>
+    <button class="big-btn teal" id="ovBtn">أكمل السباق ←</button>
+  </div>
+</div>
+
+<script>
+/* ================= mascots (inline SVG) ================= */
+var APPLE = '<span style="font-size:64px;line-height:1.1;display:inline-block">🦁</span>'; var APPLE_OLD = '<svg viewBox="0 0 100 100" aria-hidden="true">'
+  + '<path d="M50 26 C44 14 34 10 26 14 C28 24 38 30 50 26Z" fill="#12b76a"/>'
+  + '<path d="M50 28 C50 20 54 14 60 11" stroke="#8a5a2b" stroke-width="5" fill="none" stroke-linecap="round"/>'
+  + '<path d="M50 34 C42 26 24 28 19 44 C14 60 26 86 38 90 C45 92 48 89 50 89 C52 89 55 92 62 90 C74 86 86 60 81 44 C76 28 58 26 50 34Z" fill="#ff5d73"/>'
+  + '<ellipse cx="34" cy="48" rx="7" ry="12" fill="#ff8fa0" opacity=".8" transform="rotate(-18 34 48)"/>'
+  + '<circle cx="40" cy="56" r="4.6" fill="#26304d"/><circle cx="60" cy="56" r="4.6" fill="#26304d"/>'
+  + '<circle cx="41.6" cy="54.4" r="1.6" fill="#fff"/><circle cx="61.6" cy="54.4" r="1.6" fill="#fff"/>'
+  + '<path d="M41 66 Q50 74 59 66" stroke="#26304d" stroke-width="4" fill="none" stroke-linecap="round"/>'
+  + '<circle cx="31" cy="64" r="5" fill="#ffb3c0"/><circle cx="69" cy="64" r="5" fill="#ffb3c0"/></svg>';
+var ORANGE = '<span style="font-size:64px;line-height:1.1;display:inline-block">🦁</span>'; var ORANGE_OLD = '<svg viewBox="0 0 100 100" aria-hidden="true">'
+  + '<path d="M50 22 C46 11 36 7 28 11 C30 21 40 26 50 22Z" fill="#12b76a"/>'
+  + '<path d="M50 24 C50 17 53 12 58 9" stroke="#8a5a2b" stroke-width="5" fill="none" stroke-linecap="round"/>'
+  + '<circle cx="50" cy="58" r="34" fill="#ff9f1c"/>'
+  + '<circle cx="38" cy="44" r="3" fill="#f07f00"/><circle cx="64" cy="40" r="3" fill="#f07f00"/><circle cx="70" cy="66" r="3" fill="#f07f00"/><circle cx="32" cy="70" r="3" fill="#f07f00"/>'
+  + '<ellipse cx="36" cy="46" rx="6" ry="11" fill="#ffc46b" opacity=".85" transform="rotate(-18 36 46)"/>'
+  + '<circle cx="40" cy="56" r="4.6" fill="#26304d"/><circle cx="60" cy="56" r="4.6" fill="#26304d"/>'
+  + '<circle cx="41.6" cy="54.4" r="1.6" fill="#fff"/><circle cx="61.6" cy="54.4" r="1.6" fill="#fff"/>'
+  + '<path d="M41 66 Q50 74 59 66" stroke="#26304d" stroke-width="4" fill="none" stroke-linecap="round"/>'
+  + '<circle cx="31" cy="64" r="5" fill="#ffb38a"/><circle cx="69" cy="64" r="5" fill="#ffb38a"/></svg>';
+var ROBOT = '<span style="font-size:64px;line-height:1.1;display:inline-block">🐒</span>'; var ROBOT_OLD = '<svg viewBox="0 0 100 100" aria-hidden="true">'
+  + '<line x1="50" y1="8" x2="50" y2="22" stroke="#7c5cff" stroke-width="5" stroke-linecap="round"/>'
+  + '<circle cx="50" cy="8" r="6" fill="#ffb703"/>'
+  + '<rect x="10" y="42" width="10" height="20" rx="5" fill="#7c5cff"/><rect x="80" y="42" width="10" height="20" rx="5" fill="#7c5cff"/>'
+  + '<rect x="20" y="22" width="60" height="56" rx="16" fill="#a5b4fc"/>'
+  + '<rect x="27" y="30" width="46" height="40" rx="12" fill="#26304d"/>'
+  + '<circle cx="41" cy="46" r="5.5" fill="#37e0b0"/><circle cx="59" cy="46" r="5.5" fill="#37e0b0"/>'
+  + '<path d="M40 60 Q50 67 60 60" stroke="#37e0b0" stroke-width="4" fill="none" stroke-linecap="round"/>'
+  + '<rect x="38" y="82" width="24" height="8" rx="4" fill="#7c5cff"/></svg>';
+var TROPHY = '<svg viewBox="0 0 120 120" aria-hidden="true">'
+  + '<path d="M30 18 h60 v26 c0 20 -13 32 -30 32 c-17 0 -30 -12 -30 -32 Z" fill="#ffb703"/>'
+  + '<path d="M30 26 C16 26 12 34 15 44 C18 54 27 58 34 57" fill="none" stroke="#e08e00" stroke-width="7" stroke-linecap="round"/>'
+  + '<path d="M90 26 C104 26 108 34 105 44 C102 54 93 58 86 57" fill="none" stroke="#e08e00" stroke-width="7" stroke-linecap="round"/>'
+  + '<path d="M60 30 l5.5 11.5 L78 43 l-9 8.8 2.1 12.4 L60 58.4 l-11.1 5.8 L51 51.8 L42 43 l12.5 -1.5 Z" fill="#fff3d6"/>'
+  + '<rect x="53" y="76" width="14" height="14" fill="#e08e00"/>'
+  + '<rect x="38" y="90" width="44" height="12" rx="5" fill="#c77400"/></svg>';
+
+/* ================= questions: grade 6 digestion lesson ================= */
+var STAGES = [{"desc":"جسم الحشرة البالغة ينقسم إلى ثلاثة أجزاء واضحة.","emoji":"🐜","name":"أجزاء الجسم الثلاثة","qs":[{"a":1,"opts":["جزآن","ثلاثة أجزاء","أربعة أجزاء","خمسة أجزاء"],"q":"إلى كم جزء رئيسي ينقسم جسم الحشرة البالغة؟","why":"جسم الحشرة البالغة ينقسم إلى ثلاثة أجزاء: الرأس والصدر والبطن."},{"a":2,"opts":["الصدر ثم الرأس ثم البطن","البطن ثم الصدر ثم الرأس","الرأس ثم الصدر ثم البطن","الرأس ثم البطن ثم الصدر"],"q":"ما ترتيب أجزاء جسم الحشرة من الأمام إلى الخلف؟","why":"يبدأ جسم الحشرة بالرأس، يليه الصدر في المنتصف، ثم البطن في الخلف."},{"a":1,"opts":["العنكبوت","النملة","العقرب","الديدان"],"q":"أي حيوان من التالي يُعد حشرة؟","why":"النملة حشرة لأن جسمها ثلاثة أجزاء ولها ست أرجل، أما العنكبوت والعقرب فلهما ثماني أرجل."}]},{"desc":"في الرأس توجد العيون وقرنا الاستشعار وأجزاء الفم.","emoji":"🦋","name":"الرأس والحواس","qs":[{"a":1,"opts":["الطيران","الشم واللمس والإحساس بما حولها","المشي","الهضم"],"q":"ما وظيفة قرني الاستشعار في رأس الحشرة؟","why":"قرنا الاستشعار يساعدان الحشرة على الشم واللمس والتعرف على ما حولها."},{"a":1,"opts":["قرن واحد","قرنان","ثلاثة قرون","أربعة قرون"],"q":"كم عدد قرون الاستشعار في الحشرة البالغة؟","why":"للحشرة البالغة زوج واحد من قرون الاستشعار، أي قرنان."},{"a":1,"opts":["سماع الأصوات","رؤية الحركة من حولها","تذوق الطعام","التنفس"],"q":"العيون المركبة في الحشرة تساعدها على…","why":"العيون المركبة تتكون من عدسات كثيرة وتساعد الحشرة على ملاحظة الحركة حولها."}]},{"desc":"الصدر هو مركز الحركة في جسم الحشرة.","emoji":"🦗","name":"الصدر والأرجل","qs":[{"a":1,"opts":["أربع أرجل","ست أرجل","ثماني أرجل","عشر أرجل"],"q":"كم عدد أرجل الحشرة البالغة؟","why":"من أهم علامات الحشرات أن لها ست أرجل."},{"a":2,"opts":["الرأس","البطن","الصدر","قرني الاستشعار"],"q":"تتصل أرجل الحشرة بأي جزء من جسمها؟","why":"الأرجل الست تتصل بالصدر، وهو الجزء الأوسط من جسم الحشرة."},{"a":1,"opts":["لأنه يحتوي على المعدة","لأن الأرجل والأجنحة تتصل به","لأنه يحتوي على العيون","لأنه أكبر جزء دائمًا"],"q":"لماذا يُسمى الصدر مركز الحركة في الحشرة؟","why":"الصدر يحمل الأرجل والأجنحة، لذلك هو المسؤول عن حركة الحشرة ومشيها وطيرانها."}]},{"desc":"كثير من الحشرات تطير بأجنحة تتصل بالصدر.","emoji":"🐝","name":"الأجنحة","qs":[{"a":1,"opts":["الرأس","الصدر","البطن","الأرجل"],"q":"أجنحة الحشرة تتصل بأي جزء؟","why":"الأجنحة تتصل بالصدر مثل الأرجل تمامًا."},{"a":1,"opts":["جناحان","أربعة أجنحة","ستة أجنحة","لا أجنحة لها"],"q":"كم عدد أجنحة النحلة؟","why":"للنحلة أربعة أجنحة: زوج أمامي وزوج خلفي."},{"a":2,"opts":["الفراشة","النحلة","النملة العاملة","الذبابة"],"q":"أي حشرة من التالية لا تطير رغم أنها حشرة؟","why":"النملة العاملة لا أجنحة لها، لكنها حشرة لأن جسمها ثلاثة أجزاء ولها ست أرجل."}]},{"desc":"البطن يحتوي على أعضاء الهضم والتكاثر، والجسم مغطى بهيكل خارجي.","emoji":"🐞","name":"البطن والهيكل الخارجي","qs":[{"a":1,"opts":["العيون","أعضاء الهضم والتكاثر","الأرجل","قرنا الاستشعار"],"q":"ما الذي يوجد داخل بطن الحشرة؟","why":"البطن يحتوي على أعضاء الهضم والتكاثر في جسم الحشرة."},{"a":2,"opts":["الريش","الفراء","هيكل خارجي صلب","الحراشف"],"q":"ما الذي يغطي جسم الحشرة ويحميه؟","why":"جسم الحشرة مغطى بهيكل خارجي صلب يحميها ويدعم جسمها."},{"a":1,"opts":["تتوقف عن النمو","تنسلخ وتتخلص من القشرة القديمة","تتحول إلى نبات","تفقد أرجلها"],"q":"عندما تكبر الحشرة الصغيرة وتضيق عليها قشرتها الخارجية فإنها…","why":"الحشرة تنسلخ، أي تتخلص من هيكلها الخارجي القديم ليظهر هيكل جديد أكبر."}]},{"desc":"أسئلة تجمع الدرس كله… ركّز يا بطل!","emoji":"🏆","name":"تحدي بطل الغابة","qs":[{"a":1,"opts":["عنكبوت","حشرة","سمكة","طائر"],"q":"حيوان جسمه ثلاثة أجزاء وله ست أرجل وقرنا استشعار، فهو…","why":"هذه هي صفات الحشرات: ثلاثة أجزاء، وست أرجل، وزوج من قرون الاستشعار."},{"a":1,"opts":["يحمل العيون وقرني الاستشعار","يحمل الأرجل والأجنحة","يحتوي على أعضاء التكاثر","هو الجزء الخلفي"],"q":"أي مجموعة تصف الصدر وصفًا صحيحًا؟","why":"الصدر هو الجزء الأوسط ويحمل الأرجل والأجنحة."},{"a":1,"opts":["لأنه يطير","لأن له ثماني أرجل وجسمه جزآن","لأنه يعيش في الماء","لأن له أجنحة"],"q":"لماذا لا يُعد العنكبوت حشرة؟","why":"العنكبوت له ثماني أرجل وجسمه ينقسم إلى جزأين، لذلك ليس حشرة."}]}];
+var TOTAL_Q = 18, TIME_PER_Q = 15, LETTERS = ["أ","ب","ج","د"];
+var PRAISE = ["رائع يا بطل! 🎉","إجابة صحيحة! ⭐","أحسنت! 👏","ممتاز! 🚀","برافو عليك! 🏅","عبقري! 🧠"];
+var ENCOURAGE = ["لا بأس، حاول في السؤال التالي 💪","قريب! ركّز في القادم 🌟","الخطأ خطوة للتعلم 📚"];
+
+/* ================= helpers ================= */
+function $(id){ return document.getElementById(id); }
+var AR_DIGITS = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR_DIGITS[+d]; }); }
+function shuffle(arr){ for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; } return arr; }
+function esc(s){ return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+/* ================= sound (WebAudio synth) ================= */
+var audioCtx = null, soundOn = true;
+function ensureAudio(){
+  if(!audioCtx){ try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
+  if(audioCtx && audioCtx.state === "suspended"){ audioCtx.resume(); }
+}
+function tone(freq, dur, type, delay, vol){
+  if(!soundOn || !audioCtx) return;
+  var t = audioCtx.currentTime + (delay || 0);
+  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(vol || .16, t);
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t + dur + .02);
+}
+var sfx = {
+  click:  function(){ tone(520,.09,"triangle",0,.12); },
+  correct:function(){ tone(659,.16,"triangle",0,.18); tone(880,.16,"triangle",.1,.18); tone(1318,.3,"triangle",.2,.18); },
+  wrong:  function(){ tone(220,.28,"sawtooth",0,.09); tone(165,.34,"sawtooth",.12,.09); },
+  tick:   function(){ tone(1050,.06,"square",0,.05); },
+  stage:  function(){ [523,659,784,1046].forEach(function(f,i){ tone(f,.22,"triangle",i*.11,.17); }); },
+  win:    function(){ [523,659,784,1046,784,1046,1318].forEach(function(f,i){ tone(f,.3,"triangle",i*.15,.18); }); },
+  lose:   function(){ [392,330,262].forEach(function(f,i){ tone(f,.32,"triangle",i*.18,.15); }); }
+};
+$("soundBtn").addEventListener("click", function(){
+  ensureAudio(); soundOn = !soundOn;
+  $("soundWaves").style.display = soundOn ? "" : "none";
+  $("soundMute").style.display = soundOn ? "none" : "";
+  if(soundOn) sfx.click();
+});
+
+/* ================= confetti ================= */
+var CONF_COLORS = ["#ff5d73","#ffb703","#0fb5a3","#2ea8ff","#7c5cff","#ff9f1c"];
+function confetti(count){
+  var box = $("confetti");
+  for(var i=0;i<count;i++){
+    var p = document.createElement("i");
+    p.style.left = (Math.random()*100) + "vw";
+    p.style.background = CONF_COLORS[i % CONF_COLORS.length];
+    if(Math.random() < .4) p.style.borderRadius = "50%";
+    box.appendChild(p);
+    var drift = (Math.random()*2-1) * 130;
+    var anim = p.animate([
+      { transform:"translate(0,-4vh) rotate(0deg)", opacity:1 },
+      { transform:"translate(" + drift + "px,105vh) rotate(" + (Math.random()*720-360) + "deg)", opacity:.85 }
+    ], { duration: 1900 + Math.random()*1500, easing:"cubic-bezier(.2,.7,.4,1)", delay: Math.random()*350 });
+    (function(el,a){ a.onfinish = function(){ el.remove(); }; })(p, anim);
+  }
+}
+
+/* ================= background bubbles ================= */
+(function(){
+  var box = $("bubbles");
+  for(var i=0;i<16;i++){
+    var b = document.createElement("span");
+    b.className = "bubble";
+    var size = 14 + Math.random()*54;
+    b.style.width = b.style.height = size + "px";
+    b.style.left = (Math.random()*96) + "vw";
+    b.style.top = (100 + Math.random()*20) + "vh";
+    b.style.background = CONF_COLORS[i % CONF_COLORS.length];
+    b.style.animationDuration = (16 + Math.random()*18) + "s";
+    b.style.animationDelay = (-Math.random()*20) + "s";
+    box.appendChild(b);
+  }
+})();
+
+/* ================= start screen setup ================= */
+$("heroMascots").innerHTML = '<span class="mascot">' + APPLE + '</span><span class="mascot">' + ROBOT + '</span><span class="mascot">' + ORANGE + '</span>';
+document.querySelector('[data-mascots="solo"]').innerHTML = APPLE + ROBOT;
+document.querySelector('[data-mascots="duo"]').innerHTML = APPLE + ORANGE;
+$("trophyBox").innerHTML = TROPHY;
+$("journeyStops").innerHTML = STAGES.map(function(s,i){
+  return '<div class="stop"><div class="node">' + ar(i+1) + '</div><span>' + s.name + '</span></div>';
+}).join("");
+
+var mode = "solo";
+function setMode(m){
+  mode = m; ensureAudio(); sfx.click();
+  $("modeSolo").classList.toggle("selected", m === "solo");
+  $("modeDuo").classList.toggle("selected", m === "duo");
+  $("modeSolo").setAttribute("aria-pressed", m === "solo");
+  $("modeDuo").setAttribute("aria-pressed", m === "duo");
+  $("nameLabel2").style.display = m === "duo" ? "" : "none";
+  $("namesBox").classList.toggle("solo", m === "solo");
+  $("nameLabel1").firstChild.textContent = m === "duo" ? "اسم الفريق الأول " : "اسم البطل ";
+}
+$("modeSolo").addEventListener("click", function(){ setMode("solo"); });
+$("modeDuo").addEventListener("click", function(){ setMode("duo"); });
+
+/* ================= game state ================= */
+var G = null;
+function newPlayer(name, mascot){ return { name:name, mascot:mascot, score:0, steps:0, hearts:3, streak:0, correct:0, answered:0, alive:true }; }
+
+function showScreen(id){
+  ["screen-start","screen-game","screen-end"].forEach(function(s){
+    $(s).classList.toggle("active", s === id);
+  });
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+function startGame(){
+  ensureAudio(); sfx.stage();
+  var n1 = $("name1").value.trim() || (mode === "duo" ? "الفريق الأول" : "بطل تركيب جسم الحشرات البالغة");
+  var n2 = mode === "duo" ? ($("name2").value.trim() || "الفريق الثاني") : "القرد المشاغب";
+  G = {
+    mode: mode,
+    players: [ newPlayer(n1, APPLE), newPlayer(n2, mode === "duo" ? ORANGE : ROBOT) ],
+    stageIdx: 0, qIdx: 0, turn: 0,          /* qIdx within stage */
+    globalQ: 0,                              /* 0..17 */
+    mistakes: [], stageCorrect: 0, stageAnswered: 0,
+    timer: null, timeLeft: TIME_PER_Q, locked: false, finished: false
+  };
+  $("token1").innerHTML = G.players[0].mascot;
+  $("token2").innerHTML = G.players[1].mascot;
+  $("laneLabel1").textContent = G.players[0].name;
+  $("laneLabel2").textContent = G.players[1].name;
+  showScreen("screen-game");
+  showStageIntro(true);
+}
+
+/* stage intro overlay (also used at game start) */
+function showStageIntro(first){
+  var s = STAGES[G.stageIdx];
+  $("ovEmoji").textContent = first ? "🏁" : "🎉";
+  $("ovTitle").textContent = first
+    ? "المرحلة " + ar(G.stageIdx+1) + ": " + s.name
+    : "أنهيت مرحلة " + STAGES[G.stageIdx-1].name + "!";
+  if(first){
+    $("ovStars").innerHTML = "";
+    $("ovText").textContent = s.desc;
+    $("ovBtn").textContent = "هيّا نبدأ! 🚀";
+  } else {
+    var stars = G.stageAnswered ? Math.round(G.stageCorrect / G.stageAnswered * 3) : 0;
+    var html = "";
+    for(var i=0;i<3;i++) html += '<span class="' + (i < stars ? "" : "off") + '">⭐</span>';
+    $("ovStars").innerHTML = html;
+    $("ovText").innerHTML = "المرحلة التالية: <b>" + s.name + "</b><br>" + s.desc;
+    $("ovBtn").textContent = "أكمل السباق ←";
+  }
+  $("stageOverlay").classList.add("show");
+  if(!first){ sfx.stage(); confetti(45); }
+}
+$("ovBtn").addEventListener("click", function(){
+  ensureAudio(); sfx.click();
+  $("stageOverlay").classList.remove("show");
+  loadQuestion();
+});
+
+/* ================= HUD / race rendering ================= */
+function tokenPos(steps){ return (2 + (steps / TOTAL_Q) * 84) + "%"; }
+function renderRace(hopIdx, shakeIdx){
+  [0,1].forEach(function(i){
+    var tok = $("token" + (i+1));
+    tok.style.right = tokenPos(G.players[i].steps);
+    $("laneScore" + (i+1)).textContent = ar(G.players[i].score) + " نقطة";
+    tok.classList.remove("hop","shake");
+    if(i === hopIdx){ void tok.offsetWidth; tok.classList.add("hop"); }
+    if(i === shakeIdx){ void tok.offsetWidth; tok.classList.add("shake"); }
+  });
+}
+function renderHUD(){
+  var cur = G.mode === "duo" ? G.players[G.turn] : G.players[0];
+  $("hudScore").textContent = ar(cur.score);
+  var hearts = "";
+  for(var i=0;i<3;i++) hearts += '<span class="' + (i < cur.hearts ? "" : "lost") + '">❤️</span>';
+  $("hudHearts").innerHTML = hearts;
+  $("hudStreak").innerHTML = ar(cur.streak) + " 🔥";
+  $("hudStreak").classList.toggle("streak-on", cur.streak >= 3);
+  var totCorrect = G.players[0].correct + (G.mode === "duo" ? G.players[1].correct : 0);
+  $("hudCorrect").textContent = ar(totCorrect) + " من " + ar(TOTAL_Q);
+  $("stagePill").textContent = "المرحلة " + ar(G.stageIdx+1) + " من " + ar(STAGES.length);
+  $("stageName").textContent = STAGES[G.stageIdx].name;
+  $("qCount").textContent = "السؤال " + ar(G.globalQ+1) + " من " + ar(TOTAL_Q);
+  var dots = "";
+  for(var d=0;d<STAGES.length;d++){
+    dots += '<i class="' + (d < G.stageIdx ? "done" : d === G.stageIdx ? "now" : "") + '"></i>';
+  }
+  $("stageDots").innerHTML = dots;
+  if(G.mode === "duo"){
+    $("turnBanner").innerHTML = 'دور: <span class="who' + (G.turn === 1 ? " p2" : "") + '">' + esc(cur.name) + "</span> — جاوب بسرعة!";
+  } else {
+    $("turnBanner").innerHTML = 'اسابق القرد المشاغب يا <span class="who">' + esc(G.players[0].name) + "</span>!";
+  }
+}
+
+/* ================= question flow ================= */
+function loadQuestion(){
+  var stage = STAGES[G.stageIdx];
+  var item = stage.qs[G.qIdx];
+  G.locked = false;
+  G.current = item;
+  var order = shuffle([0,1,2,3]);
+  G.order = order;
+  $("qText").textContent = item.q;
+  $("options").innerHTML = order.map(function(optIdx, pos){
+    return '<button class="opt" data-opt="' + optIdx + '"><span class="letter">' + LETTERS[pos] + "</span><span>" + esc(item.opts[optIdx]) + "</span></button>";
+  }).join("");
+  Array.prototype.forEach.call($("options").children, function(btn){
+    btn.addEventListener("click", function(){ answer(parseInt(btn.getAttribute("data-opt"), 10), btn); });
+  });
+  $("feedback").className = "feedback";
+  $("feedback").innerHTML = "";
+  $("nextBtn").classList.remove("show");
+  renderHUD();
+  renderRace(-1,-1);
+  startTimer();
+}
+
+function startTimer(){
+  stopTimer();
+  G.timeLeft = TIME_PER_Q;
+  paintTimer();
+  var lastWhole = TIME_PER_Q;
+  G.timer = setInterval(function(){
+    G.timeLeft = Math.max(0, G.timeLeft - .1);
+    paintTimer();
+    var whole = Math.ceil(G.timeLeft);
+    if(whole !== lastWhole){
+      lastWhole = whole;
+      if(whole <= 5 && whole > 0) sfx.tick();
+    }
+    if(G.timeLeft <= 0){ stopTimer(); answer(-1, null); }
+  }, 100);
+}
+function stopTimer(){ if(G && G.timer){ clearInterval(G.timer); G.timer = null; } }
+function paintTimer(){
+  var num = $("timerNum"), fill = $("timerFill");
+  num.textContent = ar(Math.ceil(G.timeLeft));
+  fill.style.width = (G.timeLeft / TIME_PER_Q * 100) + "%";
+  var cls = G.timeLeft <= 5 ? "danger" : G.timeLeft <= 9 ? "warn" : "";
+  num.className = "timer-num " + cls;
+  fill.className = "timer-fill " + cls;
+}
+
+function answer(chosen, btn){
+  if(G.locked) return;
+  G.locked = true;
+  stopTimer();
+  ensureAudio();
+  var item = G.current;
+  var cur = G.mode === "duo" ? G.players[G.turn] : G.players[0];
+  var isCorrect = chosen === item.a;
+  var elapsed = TIME_PER_Q - G.timeLeft;
+  cur.answered++;
+  G.stageAnswered++;
+
+  /* paint options */
+  Array.prototype.forEach.call($("options").children, function(b){
+    var oi = parseInt(b.getAttribute("data-opt"), 10);
+    b.disabled = true;
+    if(oi === item.a) b.classList.add("correct");
+    else if(b === btn) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+
+  var fb = $("feedback"), hop = -1, shake = -1, gained = 0;
+  if(isCorrect){
+    cur.correct++; G.stageCorrect++;
+    cur.streak++;
+    gained = 100 + Math.round(G.timeLeft * 6) + Math.min(cur.streak - 1, 5) * 10;
+    cur.score += gained;
+    cur.steps = Math.min(TOTAL_Q, cur.steps + 1);
+    hop = G.mode === "duo" ? G.turn : 0;
+    if(cur.streak > 0 && cur.streak % 3 === 0 && cur.hearts < 3) cur.hearts++;
+    sfx.correct();
+    confetti(26);
+    fb.className = "feedback show good";
+    fb.innerHTML = '<span class="f-title">' + PRAISE[Math.floor(Math.random()*PRAISE.length)] + '</span>'
+      + item.why + ' <span class="points">+' + ar(gained) + ' نقطة</span>'
+      + (cur.streak >= 3 ? ' — سلسلة ' + ar(cur.streak) + ' إجابات صحيحة! 🔥' : "");
+  } else {
+    cur.streak = 0;
+    cur.hearts = Math.max(0, cur.hearts - 1);
+    if(cur.hearts === 0) cur.alive = false;
+    shake = G.mode === "duo" ? G.turn : 0;
+    G.mistakes.push({ q:item.q, right:item.opts[item.a], why:item.why, who:cur.name });
+    sfx.wrong();
+    fb.className = "feedback show bad";
+    fb.innerHTML = '<span class="f-title">' + (chosen === -1 ? "انتهى الوقت! ⏰" : "إجابة خاطئة") + '</span>'
+      + 'الإجابة الصحيحة: <b>' + esc(item.opts[item.a]) + '</b><br>' + item.why
+      + '<br>' + ENCOURAGE[Math.floor(Math.random()*ENCOURAGE.length)];
+  }
+
+  /* robot rival moves */
+  if(G.mode === "solo"){
+    var robot = G.players[1];
+    var chance = isCorrect ? (elapsed > 9 ? .6 : .35) : .9;
+    if(Math.random() < chance && robot.steps < TOTAL_Q){
+      robot.steps++;
+      robot.score += 90 + Math.round(Math.random() * 80);
+      setTimeout(function(){ renderRace(hop, shake); }, 350);
+    }
+  }
+
+  renderHUD();
+  renderRace(hop, shake);
+  $("nextBtn").textContent = (G.globalQ === TOTAL_Q - 1) ? "شاهد النتيجة 🏆" : "السؤال التالي ←";
+  $("nextBtn").classList.add("show");
+  $("nextBtn").focus({ preventScroll:true });
+}
+
+$("nextBtn").addEventListener("click", function(){
+  ensureAudio(); sfx.click();
+  /* elimination / end checks */
+  var p = G.players;
+  if(G.mode === "solo" && !p[0].alive){ return endGame(true); }
+  if(G.mode === "duo" && !p[0].alive && !p[1].alive){ return endGame(true); }
+  if(G.globalQ >= TOTAL_Q - 1){ return endGame(false); }
+
+  G.globalQ++;
+  G.qIdx++;
+  if(G.mode === "duo"){
+    var next = 1 - G.turn;
+    if(p[next].alive) G.turn = next;   /* eliminated player is skipped */
+  }
+  if(G.qIdx >= STAGES[G.stageIdx].qs.length){
+    G.qIdx = 0;
+    G.stageIdx++;
+    var keepCorrect = G.stageCorrect;
+    showStageIntro(false);
+    G.stageCorrect = 0; G.stageAnswered = 0;
+    /* restore for overlay star calc already done inside showStageIntro */
+    void keepCorrect;
+  } else {
+    loadQuestion();
+  }
+});
+
+/* ================= end ================= */
+function endGame(early){
+  stopTimer();
+  G.finished = true;
+  var p = G.players;
+  var winner = null;
+  if(p[0].steps !== p[1].steps) winner = p[0].steps > p[1].steps ? 0 : 1;
+  else if(p[0].score !== p[1].score) winner = p[0].score > p[1].score ? 0 : 1;
+
+  var heroCorrect = G.mode === "duo" ? p[0].correct + p[1].correct : p[0].correct;
+  var answered = p[0].answered + (G.mode === "duo" ? p[1].answered : 0);
+  var acc = answered ? Math.round(heroCorrect / answered * 100) : 0;
+  var stars = heroCorrect >= 15 ? 3 : heroCorrect >= 11 ? 2 : heroCorrect >= 7 ? 1 : 0;
+
+  if(early && G.mode === "solo"){
+    $("endTitle").textContent = "انتهت القلوب! 💔";
+    $("winnerLine").textContent = "لا بأس يا " + p[0].name + "، وصلت إلى السؤال " + ar(answered) + " من " + ar(TOTAL_Q) + ". راجع إجاباتك وحاول مرة أخرى!";
+  } else if(winner === null){
+    $("endTitle").textContent = "تعادل مثير! 🤝";
+    $("winnerLine").textContent = "وصل " + p[0].name + " و" + p[1].name + " إلى نفس النقطة. العبوا مرة أخرى لحسم السباق!";
+  } else if(G.mode === "solo" && winner === 1){
+    $("endTitle").textContent = "فاز القرد المشاغب هذه المرة 🐒";
+    $("winnerLine").textContent = "سبقك القرد المشاغب يا " + p[0].name + "، لكنك قريب منه! راجع أخطاءك وجرّب مرة أخرى.";
+  } else {
+    $("endTitle").textContent = "الفائز: " + p[winner].name + " 🏆";
+    $("winnerLine").textContent = G.mode === "solo"
+      ? "سبقت القرد المشاغب يا " + p[0].name + "! أنت بطل مغامرة الغابة تركيب جسم الحشرات البالغة."
+      : "أحسنتم جميعًا! فاز " + p[winner].name + " في مغامرة الغابة تركيب جسم الحشرات البالغة.";
+  }
+
+  var starHtml = "";
+  for(var i=0;i<3;i++) starHtml += '<span class="' + (i < stars ? "on" : "off") + '">⭐</span>';
+  $("bigStars").innerHTML = starHtml;
+
+  $("rankBadge").textContent =
+    acc >= 90 ? "🏅 بطل تركيب جسم الحشرات البالغة الذهبي" :
+    acc >= 75 ? "🥈 نجم الدرس" :
+    acc >= 55 ? "🥉 مستكشف الدرس" : "🌱 بداية موفقة، واصل التدريب";
+
+  $("versus").innerHTML =
+    vsCard(p[0], winner === 0) + '<div class="vs-mid">ضد</div>' + vsCard(p[1], winner === 1);
+
+  $("stats").innerHTML =
+    stat(ar(heroCorrect) + " من " + ar(TOTAL_Q), "إجابة صحيحة") +
+    stat(ar(acc) + "٪", "الدقة") +
+    stat(ar(stars) + " من ٣", "النجوم") +
+    stat(ar(Math.max(p[0].score, G.mode === "duo" ? p[1].score : 0)), G.mode === "duo" ? "أعلى نقاط" : "نقاطك");
+
+  var rv = $("review");
+  if(G.mistakes.length === 0){
+    rv.innerHTML = '<div class="perfect">🎉 لم تخطئ في أي سؤال! إجاباتك كلها صحيحة.</div>';
+  } else {
+    rv.innerHTML = "<h3>📚 راجع ما فاتك (" + ar(G.mistakes.length) + ")</h3>" + G.mistakes.map(function(m){
+      return '<div class="review-item"><span class="rq">' + esc(m.q) + '</span><br>'
+        + 'الإجابة الصحيحة: <span class="ra">' + esc(m.right) + '</span><br>'
+        + '<span class="re">' + esc(m.why) + "</span></div>";
+    }).join("");
+  }
+
+  showScreen("screen-end");
+  if(winner === 0 || (G.mode === "duo" && winner !== null)){ sfx.win(); confetti(130); }
+  else if(winner === null){ sfx.stage(); confetti(60); }
+  else { sfx.lose(); }
+}
+function vsCard(pl, isWinner){
+  return '<div class="vs-card' + (isWinner ? " winner" : "") + '">' + pl.mascot
+    + "<b>" + esc(pl.name) + (isWinner ? " 👑" : "") + "</b>"
+    + '<div class="vs-score">' + ar(pl.score) + '</div><small>نقطة • تقدّم ' + ar(pl.steps) + " خطوة</small></div>";
+}
+function stat(v, label){ return '<div class="stat"><b>' + v + "</b><small>" + label + "</small></div>"; }
+
+/* ================= buttons ================= */
+$("startBtn").addEventListener("click", startGame);
+$("againBtn").addEventListener("click", function(){ ensureAudio(); sfx.click(); startGame(); });
+$("homeBtn").addEventListener("click", function(){ ensureAudio(); sfx.click(); showScreen("screen-start"); });
+$("quitBtn").addEventListener("click", function(){
+  ensureAudio(); sfx.click(); stopTimer(); showScreen("screen-start");
+});
+["name1","name2"].forEach(function(id){
+  $(id).addEventListener("keydown", function(e){ if(e.key === "Enter") startGame(); });
+});
+</script>
+</body>
+</html>
