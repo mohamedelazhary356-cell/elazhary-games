@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>عينة مجانية — سبورة لايف | MR / MOHAMED ELAZHARY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#081a3a; --navy2:#0d2a5c; --navy3:#123a7d;
+  --gold:#c9a227; --gold2:#e8c85a; --gold-soft:#f7ecd0;
+  --ink:#14213d; --muted:#5b6b8c; --bg:#f4f6fb; --card:#ffffff;
+  --line:#dde4f2; --green:#1d9e75; --red:#d64545;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3,.font-head{font-family:"Cairo",sans-serif}
+button{font-family:inherit;cursor:pointer;min-height:40px}
+a{text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* ===== Hero ===== */
+.hero{background:radial-gradient(900px 480px at 85% -10%,#1a448f 0%,transparent 60%),
+  radial-gradient(700px 420px at 0% 110%,#14356e 0%,transparent 55%),var(--navy);
+  color:#fff;padding:34px 0 44px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-inline:0;bottom:0;height:4px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.brand .name{font-family:"Cairo";font-weight:900;font-size:1.15rem;letter-spacing:.4px;line-height:1.2}
+.brand .sub{color:#b9c8e8;font-size:.92rem}
+.brand .phone{margin-inline-start:auto;text-align:left;direction:ltr}
+.brand .phone a{color:var(--gold2);font-weight:800;font-size:1.05rem;display:inline-block;padding:8px 4px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,162,39,.16);
+  border:1px solid rgba(232,200,90,.55);color:var(--gold2);border-radius:999px;
+  padding:6px 16px;font-weight:800;font-size:.9rem;margin-top:34px}
+.badge .dot{width:9px;height:9px;border-radius:50%;background:#ff5a5a;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-size:clamp(1.9rem,5.4vw,3.2rem);font-weight:900;line-height:1.35;margin:16px 0 10px;max-width:820px}
+.hero h1 .gold{color:var(--gold2)}
+.hero p.lead{color:#cdd9f2;font-size:clamp(1.02rem,2.4vw,1.2rem);line-height:1.9;max-width:720px;margin:0 0 26px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;
+  padding:13px 26px;font-weight:800;font-size:1.02rem;border:2px solid transparent;min-height:50px;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a02;box-shadow:0 8px 24px rgba(201,162,39,.35)}
+.btn-wa{background:#1faa59;color:#fff}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;color:#dbe5fa;font-weight:700;font-size:.98rem}
+.hero-points span::before{content:"✓";color:var(--gold2);font-weight:900;margin-inline-end:7px}
+
+/* ===== Sections ===== */
+section{padding:52px 0 8px}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 30px}
+.sec-head h2{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:900;color:var(--navy);margin:0 0 8px}
+.sec-head p{color:var(--muted);line-height:1.9;margin:0;font-size:1.03rem}
+.sec-head .rule{width:74px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin:14px auto 0}
+
+/* ===== Demo classroom ===== */
+.demo{background:linear-gradient(180deg,var(--navy2),var(--navy));border-radius:26px;
+  padding:18px;box-shadow:0 24px 60px rgba(8,26,58,.35);color:#fff}
+.demo-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:4px 6px 16px}
+.live-pill{display:inline-flex;align-items:center;gap:8px;background:#c62828;color:#fff;
+  font-weight:800;border-radius:999px;padding:5px 16px;font-size:.92rem}
+.live-pill .dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+.demo-title{font-family:"Cairo";font-weight:800;font-size:1.08rem}
+.demo-meta{color:#aebfe2;font-size:.92rem}
+.demo-meta b{color:var(--gold2);direction:ltr;display:inline-block}
+.timer{margin-inline-start:auto;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;padding:6px 16px;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
+.demo-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+.board-card{background:#fff;border-radius:18px;overflow:hidden;color:var(--ink)}
+.board-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.board-head .t{font-weight:800;font-family:"Cairo";color:var(--navy)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto;align-items:center}
+.swatch{width:36px;height:36px;border-radius:50%;border:3px solid transparent;padding:0}
+.swatch.on{border-color:var(--navy);transform:scale(1.12)}
+.tool-btn{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 14px;font-weight:800;color:var(--navy);font-size:.9rem}
+.tool-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#board{display:block;width:100%;height:400px;touch-action:none;cursor:crosshair;
+  background:
+   linear-gradient(#eef2fa 1px,transparent 1px),
+   linear-gradient(90deg,#eef2fa 1px,transparent 1px),#fff;
+  background-size:34px 34px}
+.board-hint{padding:9px 14px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);background:#fbfcfe}
+
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px}
+.panel h3{margin:0 0 4px;font-size:1rem;font-weight:800}
+.panel .hint{color:#aebfe2;font-size:.86rem;margin:0 0 12px;line-height:1.7}
+.students{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.student{background:#fff;color:var(--ink);border-radius:14px;padding:9px;position:relative;transition:box-shadow .2s}
+.student.raised{box-shadow:0 0 0 3px var(--gold2)}
+.student .row{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--navy2);color:var(--gold2);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex:none}
+.student .nm{font-weight:800;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hand{margin-inline-start:auto;font-size:1.05rem;opacity:0;transform:translateY(4px);transition:.25s}
+.student.raised .hand{opacity:1;transform:none;animation:wave 1s infinite}
+@keyframes wave{0%,100%{rotate:-8deg}50%{rotate:10deg}}
+.mini{display:block;width:100%;height:64px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.student .foot{display:flex;align-items:center;gap:6px;margin-top:7px}
+.stars{color:var(--gold);font-size:.95rem;letter-spacing:1px}
+.star-btn{margin-inline-start:auto;background:var(--gold-soft);border:1px solid #ecd9a0;color:#8a6d10;
+  border-radius:9px;padding:0 12px;font-weight:800;font-size:.85rem;min-height:36px}
+.star-btn:active{transform:scale(.94)}
+.queue{display:flex;flex-direction:column;gap:8px}
+.queue .empty{color:#aebfe2;font-size:.92rem}
+.q-item{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px;font-weight:700}
+.q-item button{margin-inline-start:auto;background:var(--gold);border:none;border-radius:9px;
+  padding:0 14px;font-weight:800;color:#231a02;min-height:36px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act-btn{border:none;border-radius:13px;padding:12px 10px;font-weight:800;font-size:.96rem;line-height:1.5}
+.act-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a02}
+.act-navy{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.act-btn:active{transform:scale(.98)}
+.results{margin-top:12px;display:none}
+.results.show{display:block}
+.res-row{display:grid;grid-template-columns:82px 1fr 62px;align-items:center;gap:9px;margin:7px 0;font-size:.92rem;font-weight:700;white-space:nowrap}
+.res-bar{height:16px;background:rgba(255,255,255,.14);border-radius:8px;overflow:hidden}
+.res-fill{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .9s ease}
+.res-row.correct .res-fill{background:linear-gradient(90deg,#1d9e75,#3ecf9b)}
+.toast{position:fixed;inset-inline:0;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;justify-content:center;pointer-events:none;z-index:50;padding:0 16px}
+.toast span{background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:999px;
+  padding:11px 24px;font-weight:800;box-shadow:0 14px 36px rgba(0,0,0,.35);opacity:0;transform:translateY(14px);transition:.3s;text-align:center}
+.toast.show span{opacity:1;transform:none}
+
+/* ===== Steps / features ===== */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;text-align:center}
+.step .num{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:var(--navy);color:var(--gold2);
+  font-family:"Cairo";font-weight:900;font-size:1.35rem;display:flex;align-items:center;justify-content:center;border:2px solid var(--gold)}
+.step h3{margin:0 0 7px;color:var(--navy);font-size:1.1rem}
+.step p{margin:0;color:var(--muted);line-height:1.85}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
+.feat .ic{width:50px;height:50px;border-radius:14px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:13px}
+.feat .ic svg{width:26px;height:26px;stroke:var(--gold2);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{margin:0 0 6px;color:var(--navy);font-size:1.08rem}
+.feat p{margin:0;color:var(--muted);line-height:1.85}
+
+/* ===== Quiz ===== */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;max-width:760px;margin:0 auto;box-shadow:0 14px 40px rgba(8,26,58,.08)}
+.quiz-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.quiz-top .prog{flex:1;height:10px;background:#e8edf7;border-radius:6px;overflow:hidden}
+.quiz-top .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s}
+.quiz-top .score{font-weight:800;color:var(--navy);white-space:nowrap}
+.quiz-q{font-family:"Cairo";font-weight:800;font-size:1.22rem;color:var(--navy);line-height:1.7;margin:0 0 18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.opt{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px 16px;
+  font-weight:800;font-size:1rem;color:var(--ink);text-align:start;display:flex;gap:10px;align-items:center}
+.opt .letter{width:30px;height:30px;flex:none;border-radius:50%;background:var(--navy);color:var(--gold2);
+  display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.opt.right{border-color:var(--green);background:#e7f7f1}
+.opt.wrong{border-color:var(--red);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.92}
+.quiz-foot{display:flex;align-items:center;gap:12px;margin-top:18px;min-height:48px}
+.quiz-msg{font-weight:800;line-height:1.7}
+.quiz-msg.ok{color:var(--green)} .quiz-msg.no{color:var(--red)}
+.next-btn{margin-inline-start:auto;background:var(--navy);color:#fff;border:none;border-radius:12px;
+  padding:0 26px;font-weight:800;display:none}
+.next-btn.show{display:block}
+
+/* ===== Platform strip ===== */
+.platform{background:linear-gradient(135deg,var(--navy2),var(--navy));border-radius:26px;color:#fff;
+  padding:34px 30px;display:grid;grid-template-columns:1.1fr 1.4fr;gap:28px;align-items:center}
+.platform h2{margin:0 0 10px;font-size:clamp(1.35rem,3.4vw,1.8rem);font-weight:900;line-height:1.5}
+.platform h2 .gold{color:var(--gold2)}
+.platform p{margin:0;color:#c4d3f0;line-height:1.95}
+.plat-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plat-item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:15px;padding:16px}
+.plat-item b{display:block;font-family:"Cairo";margin-bottom:4px}
+.plat-item span{color:#b9c8e8;font-size:.93rem;line-height:1.75}
+
+/* ===== Final CTA / footer ===== */
+.final{text-align:center;padding:56px 0 20px}
+.final .card{background:#fff;border:2px solid var(--gold);border-radius:26px;padding:38px 24px;max-width:760px;margin:0 auto;
+  box-shadow:0 20px 50px rgba(201,162,39,.18)}
+.final h2{margin:0 0 10px;color:var(--navy);font-size:clamp(1.45rem,4vw,2rem);font-weight:900;line-height:1.55}
+.final p{color:var(--muted);line-height:1.95;margin:0 auto 24px;max-width:560px}
+.final .word{display:inline-block;background:var(--gold-soft);border:1px dashed var(--gold);color:#8a6d10;
+  border-radius:10px;padding:1px 14px;font-weight:900}
+footer{text-align:center;color:var(--muted);padding:26px 16px 40px;line-height:2}
+footer .fname{font-family:"Cairo";font-weight:900;color:var(--navy);letter-spacing:.4px}
+footer a{color:var(--navy);font-weight:800;direction:ltr;display:inline-block;padding:4px 2px}
+
+@media (max-width:880px){
+  .demo-grid{grid-template-columns:1fr}
+  .steps,.features{grid-template-columns:1fr}
+  .platform{grid-template-columns:1fr;padding:28px 20px}
+  #board{height:320px}
+  .brand .phone{display:none}
+}
+@media (max-width:520px){
+  .students{grid-template-columns:1fr 1fr}
+  .opts{grid-template-columns:1fr}
+  .plat-list{grid-template-columns:1fr}
+  .actions{grid-template-columns:1fr 1fr}
+  .demo{padding:12px}
+  .quiz{padding:20px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <img src="data:image/jpeg;base64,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" alt="MR / MOHAMED ELAZHARY">
+      <div>
+        <div class="name">MR / MOHAMED ELAZHARY</div>
+        <div class="sub">سبورة لايف + منصة تعليمية خاصة بالمدرس</div>
+      </div>
+      <div class="phone"><a href="tel:+201123855083">01123855083</a></div>
+    </div>
+
+    <span class="badge"><span class="dot"></span> عينة مجانية — جرّب بنفسك دلوقتي</span>
+    <h1>سبورة لايف: حصتك المباشرة،<br>و<span class="gold">كل طالب بيكتب قدامك</span> لحظة بلحظة</h1>
+    <p class="lead">مش شرح ولا صور — دي حصة تجريبية شغالة جوّه الصفحة. ارسم على السبورة، ابعت سؤال، شوف سبورة كل طالب، واستقبل رفع الإيد ووزّع النجوم… زي ما هيحصل في حصتك الحقيقية بالظبط.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#demo">ابدأ الحصة التجريبية</a>
+      <a class="btn btn-wa" href="https://wa.me/201123855083?text=%D9%85%D9%86%D8%B5%D8%A9" target="_blank" rel="noopener">اكتب «منصة» على واتساب</a>
+    </div>
+    <div class="hero-points">
+      <span>سبورة خاصة لكل طالب</span>
+      <span>رفع يد فوري</span>
+      <span>نجوم وتحفيز</span>
+      <span>دخول الطالب بكود بس</span>
+    </div>
+  </div>
+</header>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>الحصة التجريبية — إنت المدرس هنا</h2>
+      <p>السبورة الكبيرة دي سبورتك، والسبورات الصغيرة سبورات طلابك. جرّب كل زرار: ده نفس اللي هيشوفه طالبك في الحصة الحقيقية.</p>
+      <div class="rule"></div>
+    </div>
+
+    <div class="demo">
+      <div class="demo-top">
+        <span class="live-pill"><span class="dot"></span> مباشر</span>
+        <span class="demo-title">حصة تجريبية — MR / MOHAMED ELAZHARY</span>
+        <span class="demo-meta">كود دخول الطلاب: <b id="classCode">482913</b></span>
+        <span class="timer" id="timer">00:00</span>
+      </div>
+
+      <div class="demo-grid">
+        <div>
+          <div class="board-card">
+            <div class="board-head">
+              <span class="t">سبورة المدرس</span>
+              <div class="tools">
+                <button class="swatch on" data-color="#123a7d" style="background:#123a7d" aria-label="قلم كحلي"></button>
+                <button class="swatch" data-color="#c9a227" style="background:#c9a227" aria-label="قلم ذهبي"></button>
+                <button class="swatch" data-color="#d64545" style="background:#d64545" aria-label="قلم أحمر"></button>
+                <button class="swatch" data-color="#1d9e75" style="background:#1d9e75" aria-label="قلم أخضر"></button>
+                <button class="tool-btn" id="eraserBtn">ممحاة</button>
+                <button class="tool-btn" id="clearBtn">مسح السبورة</button>
+              </div>
+            </div>
+            <canvas id="board" aria-label="سبورة رسم تفاعلية — ارسم بالماوس أو بإصبعك"></canvas>
+            <div class="board-hint">ارسم أو اكتب هنا بالماوس أو بإصبعك — في الحصة الحقيقية طلابك بيشوفوا كل خط وانت بترسمه.</div>
+          </div>
+
+          <div class="panel" style="margin-top:16px">
+            <h3>ابعت سؤال لطلابك دلوقتي</h3>
+            <p class="hint">سؤال جاهز للتجربة: «أيّ مما يلي مصدر طاقة متجدد؟» — اضغط الزر وشوف إجابات الطلاب بتوصلك إزاي.</p>
+            <div class="actions">
+              <button class="act-btn act-gold" id="sendQBtn">ابعت السؤال للطلاب</button>
+              <button class="act-btn act-navy" id="newClassBtn">إنشاء حصة تجريبية جديدة</button>
+            </div>
+            <div class="results" id="results">
+              <div class="res-row correct"><span>الشمس ✓</span><div class="res-bar"><div class="res-fill" data-w="67"></div></div><span>٤ طلاب</span></div>
+              <div class="res-row"><span>الفحم</span><div class="res-bar"><div class="res-fill" data-w="17"></div></div><span>طالب</span></div>
+              <div class="res-row"><span>البترول</span><div class="res-bar"><div class="res-fill" data-w="17"></div></div><span>طالب</span></div>
+              <div class="res-row"><span>الغاز</span><div class="res-bar"><div class="res-fill" data-w="0"></div></div><span>٠</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="panel">
+            <h3>سبورة كل طالب — قدامك كلهم</h3>
+            <p class="hint">كل طالب بيحل على سبورته الخاصة وانت شايف خطواته. ادّي نجمة لأي طالب من زر النجمة.</p>
+            <div class="students" id="students"></div>
+          </div>
+
+          <div class="panel">
+            <h3>رفع اليد</h3>
+            <p class="hint">الطالب اللي عنده سؤال بيرفع إيده وبيوصلك فورًا بالترتيب. جرّب بنفسك كطالب:</p>
+            <div class="queue" id="queue"></div>
+            <div class="actions" style="margin-top:12px">
+              <button class="act-btn act-gold" id="raiseBtn">ارفع إيدك كطالب</button>
+              <button class="act-btn act-navy" id="clearBoardsBtn">امسح سبورات الطلاب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>الحصة الحقيقية بتشتغل إزاي؟</h2>
+      <p>ثلاث خطوات بس، من غير ما الطالب يسجّل حساب ولا ينزّل برامج.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>إنت بتنشئ الحصة</h3><p>من حسابك الخاص كمدرس بتنشئ الحصة في ثواني، وبيطلع لك كود دخول خاص بيها.</p></div>
+      <div class="step"><div class="num">2</div><h3>الطالب يدخل بالكود</h3><p>الطالب بيكتب الكود واسمه بس، ويدخل على طول من الموبايل أو الكمبيوتر — من غير حسابات ولا تعقيد.</p></div>
+      <div class="step"><div class="num">3</div><h3>بتشوف كل طالب لحظة بلحظة</h3><p>سبورة كل طالب قدامك، رفع اليد بيوصلك فورًا، وبتوزّع نجوم وتقفل أو تمسح السبورات بضغطة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>مميزات سبورة لايف</h2>
+      <p>كل اللي تحتاجه عشان حصتك الأونلاين تبقى تفاعلية بجد، مش مجرد بث والطلاب ساكتين.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="features">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2.5 2.5L16 9"/></svg></div>
+        <h3>سبورة المدرس المباشرة</h3><p>اكتب وارسم واشرح، وكل خط بيظهر عند طلابك في نفس اللحظة بألوان وأدوات سهلة.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div>
+        <h3>سبورة خاصة لكل طالب</h3><p>كل طالب بيحل على سبورته وانت شايف خطواته أول بأول — تعرف مين فاهم ومين تايه قبل ما الحصة تخلص.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V5a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v6c0 4-2.5 8-6.5 8S5 17 4 13.5L2.8 10a1.6 1.6 0 0 1 3-1.2L7 11V7"/></svg></div>
+        <h3>رفع يد وأسئلة فورية</h3><p>الطالب بيرفع إيده أو يبعت سؤاله، وبيوصلك بالترتيب عشان تدير الحصة من غير فوضى.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg></div>
+        <h3>نجوم وتحفيز</h3><p>كافئ الطالب المتفاعل بنجمة قدام زمايله — منافسة صغيرة بتخلي الحصة كلها صاحية.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>تحكم كامل في الحصة</h3><p>إنشاء الحصص للمدرس بس، والطالب يدخل بكود واسمه. اقفل السبورات أو امسحها كلها بضغطة واحدة.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M16 4v3h3M9 13l2 2 4-4"/></svg></div>
+        <h3>حفظ تلقائي للحصة</h3><p>شغل الحصة بيتحفظ تلقائيًا، تقدر ترجع له بعدين وتراجع حلول طلابك في أي وقت.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>وجرّب كطالب كمان</h2>
+      <p>دي أسئلة تجريبية صغيرة — كده الطالب بيجاوب وبياخد نتيجته في الحال.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="quiz">
+      <div class="quiz-top">
+        <span class="score" id="quizScore">النتيجة: ٠ / ٣</span>
+        <div class="prog"><i id="quizProg"></i></div>
+        <span class="score" id="quizStep">سؤال ١ من ٣</span>
+      </div>
+      <p class="quiz-q" id="quizQ"></p>
+      <div class="opts" id="quizOpts"></div>
+      <div class="quiz-foot">
+        <span class="quiz-msg" id="quizMsg"></span>
+        <button class="next-btn" id="quizNext">السؤال اللي بعده</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="platform">
+      <div>
+        <h2>ومع سبورة لايف… <span class="gold">منصتك الخاصة باسمك</span></h2>
+        <p>سبورة لايف للحصص المباشرة، والمنصة لباقي شغلك: دروسك ومذكراتك واختباراتك في مكان واحد باسمك وصورتك ومادتك — زي عينة MR / MOHAMED ELAZHARY اللي انت شايفها دي بالظبط، بس على ذوقك وباسمك انت.</p>
+      </div>
+      <div class="plat-list">
+        <div class="plat-item"><b>دروس مرتبة</b><span>محاضراتك مرتبة حسب الصف والدرس، والطالب يوصل لها بسهولة.</span></div>
+        <div class="plat-item"><b>اختبارات وتصحيح تلقائي</b><span>اختبار على كل درس والنتيجة بتطلع للطالب في الحال.</span></div>
+        <div class="plat-item"><b>أكواد دخول للطلاب</b><span>كل طالب بكود خاص بيه — محتواك لطلابك بس.</span></div>
+        <div class="plat-item"><b>تقارير لولي الأمر</b><span>متابعة نشاط الطالب ونتائجه وتقرير يوصل لولي الأمر.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <div class="card">
+      <h2>عجبتك التجربة؟<br>سبورتك ومنصتك باسمك جاهزين يتعملوا</h2>
+      <p>اكتب كلمة <span class="word">منصة</span> على واتساب، وقولّنا مادتك والصفوف اللي بتدرّسها، وهنبعتلك كل التفاصيل.</p>
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn btn-wa" href="https://wa.me/201123855083?text=%D9%85%D9%86%D8%B5%D8%A9" target="_blank" rel="noopener">واتساب: <span dir="ltr">01123855083</span></a>
+        <a class="btn btn-gold" href="#demo">ارجع جرّب الحصة تاني</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="fname">MR / MOHAMED ELAZHARY</div>
+  سبورة لايف + منصة تعليمية خاصة بالمدرس<br>
+  <a href="tel:+201123855083">01123855083</a>
+</footer>
+
+<div class="toast" id="toast"><span id="toastText"></span></div>
+
+<script>
+(function(){
+"use strict";
+var toastTimer=null;
+function toast(msg){
+  var t=document.getElementById('toast');
+  document.getElementById('toastText').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove('show');},3200);
+}
+
+/* ---------- Timer ---------- */
+var seconds=0;
+setInterval(function(){
+  seconds++;
+  var m=String(Math.floor(seconds/60)).padStart(2,'0');
+  var s=String(seconds%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+},1000);
+
+/* ---------- Main board drawing ---------- */
+var board=document.getElementById('board');
+var bctx=board.getContext('2d');
+var penColor='#123a7d', erasing=false, drawing=false, last=null;
+function fitBoard(){
+  var r=board.getBoundingClientRect();
+  var dpr=window.devicePixelRatio||1;
+  var prev=null;
+  if(board.width>0){ prev=document.createElement('canvas'); prev.width=board.width; prev.height=board.height; prev.getContext('2d').drawImage(board,0,0); }
+  board.width=Math.round(r.width*dpr); board.height=Math.round(r.height*dpr);
+  bctx.setTransform(dpr,0,0,dpr,0,0);
+  bctx.lineCap='round'; bctx.lineJoin='round';
+  if(prev){ bctx.save(); bctx.setTransform(1,0,0,1,0,0); bctx.drawImage(prev,0,0); bctx.restore(); }
+}
+fitBoard();
+var resizeT=null;
+window.addEventListener('resize',function(){clearTimeout(resizeT);resizeT=setTimeout(fitBoard,200);});
+
+function pos(e){ var r=board.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+board.addEventListener('pointerdown',function(e){
+  drawing=true; last=pos(e); board.setPointerCapture(e.pointerId);
+  bctx.beginPath(); bctx.moveTo(last.x,last.y); bctx.lineTo(last.x+0.1,last.y+0.1);
+  bctx.strokeStyle=erasing?'#ffffff':penColor; bctx.lineWidth=erasing?26:3.5; bctx.stroke();
+});
+board.addEventListener('pointermove',function(e){
+  if(!drawing) return;
+  var p=pos(e);
+  bctx.beginPath(); bctx.moveTo(last.x,last.y); bctx.lineTo(p.x,p.y);
+  bctx.strokeStyle=erasing?'#ffffff':penColor; bctx.lineWidth=erasing?26:3.5; bctx.stroke();
+  last=p;
+});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+  board.addEventListener(ev,function(){drawing=false;});
+});
+document.querySelectorAll('.swatch').forEach(function(sw){
+  sw.addEventListener('click',function(){
+    document.querySelectorAll('.swatch').forEach(function(s){s.classList.remove('on');});
+    sw.classList.add('on'); penColor=sw.getAttribute('data-color'); erasing=false;
+    document.getElementById('eraserBtn').classList.remove('on');
+  });
+});
+document.getElementById('eraserBtn').addEventListener('click',function(){
+  erasing=!erasing; this.classList.toggle('on',erasing);
+});
+document.getElementById('clearBtn').addEventListener('click',function(){
+  bctx.clearRect(0,0,board.width,board.height);
+  toast('اتمسحت سبورة المدرس — ابدأ شرح جديد');
+});
+
+/* Welcome writing on the board */
+(function welcome(){
+  var r=board.getBoundingClientRect();
+  bctx.fillStyle='#123a7d'; bctx.textAlign='center';
+  bctx.font='800 26px Cairo, sans-serif';
+  bctx.fillText('أهلًا بيك في سبورة لايف', r.width/2, 64);
+  bctx.fillStyle='#c9a227';
+  bctx.beginPath(); bctx.moveTo(r.width/2-110,80); bctx.lineTo(r.width/2+110,80);
+  bctx.lineWidth=3.5; bctx.strokeStyle='#c9a227'; bctx.stroke();
+  bctx.fillStyle='#5b6b8c'; bctx.font='700 17px Tajawal, sans-serif';
+  bctx.fillText('اكتب أو ارسم هنا… وطلابك شايفينك لحظة بلحظة', r.width/2, 116);
+})();
+
+/* ---------- Students ---------- */
+var STUDENTS=[
+  {name:'أحمد', stars:2, answer:'الشمس ✓', color:'#123a7d'},
+  {name:'مريم', stars:3, answer:'الشمس ✓', color:'#b03a6b'},
+  {name:'يوسف', stars:1, answer:'الفحم', color:'#1d7a5f'},
+  {name:'سارة', stars:2, answer:'الشمس ✓', color:'#7a4fb0'},
+  {name:'عمر', stars:0, answer:'البترول', color:'#c26a1b'},
+  {name:'نور', stars:1, answer:'الشمس ✓', color:'#0f6f8f'}
+];
+var raisedQueue=['مريم'];
+var studentsEl=document.getElementById('students');
+
+function drawMini(canvas, text, color){
+  var dpr=window.devicePixelRatio||1;
+  var w=canvas.clientWidth||150, h=64;
+  canvas.width=w*dpr; canvas.height=h*dpr;
+  var c=canvas.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
+  c.clearRect(0,0,w,h);
+  if(!text) return;
+  c.fillStyle=color; c.textAlign='center';
+  c.font='800 19px Cairo, sans-serif';
+  c.fillText(text, w/2, 40);
+  c.strokeStyle=color; c.lineWidth=2; c.globalAlpha=.55;
+  c.beginPath(); c.moveTo(w/2-38,50); c.quadraticCurveTo(w/2,56,w/2+38,50); c.stroke();
+}
+function starStr(n){ return n>0 ? '★'.repeat(n) : '☆'; }
+
+function renderStudents(showAnswers){
+  studentsEl.innerHTML='';
+  STUDENTS.forEach(function(st,i){
+    var card=document.createElement('div');
+    card.className='student'+(raisedQueue.indexOf(st.name)>-1?' raised':'');
+    card.innerHTML=
+      '<div class="row"><span class="avatar">'+st.name.charAt(0)+'</span>'+
+      '<span class="nm">'+st.name+'</span><span class="hand" aria-hidden="true">✋</span></div>'+
+      '<canvas class="mini"></canvas>'+
+      '<div class="foot"><span class="stars">'+starStr(st.stars)+'</span>'+
+      '<button class="star-btn" data-i="'+i+'">★ نجمة</button></div>';
+    studentsEl.appendChild(card);
+    drawMini(card.querySelector('.mini'), showAnswers?st.answer:'', st.color);
+  });
+  studentsEl.querySelectorAll('.star-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var st=STUDENTS[+btn.getAttribute('data-i')];
+      st.stars++;
+      renderStudents(answersShown);
+      toast('★ نجمة لـ'+st.name+' — كده بتحفّز طلابك في الحصة الحقيقية');
+    });
+  });
+}
+var answersShown=false;
+renderStudents(false);
+
+/* ---------- Raise-hand queue ---------- */
+var queueEl=document.getElementById('queue');
+function renderQueue(){
+  if(!raisedQueue.length){
+    queueEl.innerHTML='<div class="empty">مفيش حد رافع إيده دلوقتي.</div>';
+  }else{
+    queueEl.innerHTML='';
+    raisedQueue.forEach(function(name){
+      var item=document.createElement('div');
+      item.className='q-item';
+      item.innerHTML='<span>✋ '+name+' عنده سؤال</span>';
+      var btn=document.createElement('button');
+      btn.textContent='اسمح له يتكلم';
+      btn.addEventListener('click',function(){
+        raisedQueue=raisedQueue.filter(function(n){return n!==name;});
+        renderQueue(); renderStudents(answersShown);
+        toast(name+' بيتكلم دلوقتي — وباقي الطلاب سامعينه');
+      });
+      item.appendChild(btn);
+      queueEl.appendChild(item);
+    });
+  }
+}
+renderQueue();
+
+var youRaised=false;
+document.getElementById('raiseBtn').addEventListener('click',function(){
+  if(youRaised){ toast('إيدك مرفوعة بالفعل — المدرس شايفك في القائمة'); return; }
+  youRaised=true;
+  raisedQueue.push('إنت (كطالب)');
+  renderQueue();
+  toast('رفعت إيدك — وصلك للمدرس فورًا وبالترتيب');
+});
+
+/* A student raises a hand shortly after load, to show it live */
+setTimeout(function(){
+  if(raisedQueue.indexOf('أحمد')===-1){
+    raisedQueue.push('أحمد'); renderQueue(); renderStudents(answersShown);
+  }
+},6000);
+
+/* ---------- Send question to students ---------- */
+document.getElementById('sendQBtn').addEventListener('click',function(){
+  answersShown=true;
+  renderStudents(true);
+  var res=document.getElementById('results');
+  res.classList.add('show');
+  res.querySelectorAll('.res-fill').forEach(function(f){ f.style.width='0'; });
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      res.querySelectorAll('.res-fill').forEach(function(f){
+        f.style.width=f.getAttribute('data-w')+'%';
+      });
+    },60);
+  });
+  toast('وصلت إجابات الطلاب على سبوراتهم — ٤ اختاروا الشمس');
+});
+
+document.getElementById('clearBoardsBtn').addEventListener('click',function(){
+  answersShown=false;
+  renderStudents(false);
+  document.getElementById('results').classList.remove('show');
+  toast('اتمسحت سبورات الطلاب كلها بضغطة واحدة');
+});
+
+document.getElementById('newClassBtn').addEventListener('click',function(){
+  var code=String(Math.floor(100000+Math.random()*900000));
+  document.getElementById('classCode').textContent=code;
+  seconds=0;
+  answersShown=false; youRaised=false;
+  raisedQueue=[];
+  STUDENTS.forEach(function(st){ st.stars=0; });
+  renderStudents(false); renderQueue();
+  document.getElementById('results').classList.remove('show');
+  toast('حصة جديدة اتعملت — كود دخول الطلاب: '+code);
+});
+
+/* ---------- Trial quiz (as a student) ---------- */
+var QUIZ=[
+  {q:'أيّ مما يلي مصدر طاقة متجدد؟', opts:['الفحم','الشمس','البترول','الغاز الطبيعي'], right:1,
+   why:'الشمس مصدر طاقة متجدد لأنه لا ينفد.'},
+  {q:'ما وحدة قياس القوة؟', opts:['المتر','الكيلوجرام','النيوتن','الثانية'], right:2,
+   why:'القوة تُقاس بالنيوتن.'},
+  {q:'أيّ عضو مسؤول عن ضخ الدم في الجسم؟', opts:['الكبد','الرئة','القلب','المعدة'], right:2,
+   why:'القلب هو اللي بيضخ الدم لكل الجسم.'}
+];
+var qi=0, score=0, answered=false;
+var AR=['١','٢','٣','٤'];
+function renderQuiz(){
+  answered=false;
+  var item=QUIZ[qi];
+  document.getElementById('quizQ').textContent=item.q;
+  document.getElementById('quizStep').textContent='سؤال '+AR[qi]+' من ٣';
+  document.getElementById('quizScore').textContent='النتيجة: '+score+' / ٣';
+  document.getElementById('quizProg').style.width=(qi/QUIZ.length*100)+'%';
+  var msg=document.getElementById('quizMsg'); msg.textContent=''; msg.className='quiz-msg';
+  document.getElementById('quizNext').classList.remove('show');
+  var box=document.getElementById('quizOpts'); box.innerHTML='';
+  item.opts.forEach(function(opt,i){
+    var b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML='<span class="letter">'+['أ','ب','ج','د'][i]+'</span>'+opt;
+    b.addEventListener('click',function(){
+      if(answered) return; answered=true;
+      var all=box.querySelectorAll('.opt');
+      all.forEach(function(o){o.disabled=true;});
+      all[item.right].classList.add('right');
+      if(i===item.right){ score++; msg.textContent='إجابة صحيحة — '+item.why; msg.className='quiz-msg ok'; }
+      else{ b.classList.add('wrong'); msg.textContent='مش دي — '+item.why; msg.className='quiz-msg no'; }
+      document.getElementById('quizScore').textContent='النتيجة: '+score+' / ٣';
+      document.getElementById('quizProg').style.width=((qi+1)/QUIZ.length*100)+'%';
+      var next=document.getElementById('quizNext');
+      next.textContent= qi===QUIZ.length-1 ? 'شوف نتيجتك' : 'السؤال اللي بعده';
+      next.classList.add('show');
+    });
+    box.appendChild(b);
+  });
+}
+document.getElementById('quizNext').addEventListener('click',function(){
+  if(qi<QUIZ.length-1){ qi++; renderQuiz(); return; }
+  document.getElementById('quizQ').textContent='خلصت التجربة — نتيجتك '+score+' من ٣';
+  document.getElementById('quizOpts').innerHTML='';
+  var msg=document.getElementById('quizMsg');
+  msg.textContent= score===3 ? 'ممتاز! كده طالبك بيجاوب وبياخد نتيجته في الحال.' :
+    'كده طالبك بيجاوب وبيعرف الصح فورًا — وانت شايف نتائج الكل.';
+  msg.className='quiz-msg ok';
+  var next=document.getElementById('quizNext');
+  next.textContent='جرّب الأسئلة تاني';
+  next.onclick=function(){ qi=0; score=0; next.onclick=null; renderQuiz(); };
+});
+renderQuiz();
+})();
+</script>
+</body>
+</html>
