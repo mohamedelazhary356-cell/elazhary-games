@@ -192,6 +192,56 @@ footer{text-align:center;color:var(--muted);padding:26px 16px 40px;line-height:2
 footer .fname{font-family:"Cairo";font-weight:900;color:var(--navy);letter-spacing:.4px}
 footer a{color:var(--navy);font-weight:800;direction:ltr;display:inline-block;padding:4px 2px}
 
+/* ===== Educational tools ===== */
+.edu{background:linear-gradient(180deg,var(--navy2),var(--navy));border-radius:26px;padding:18px;
+  box-shadow:0 24px 60px rgba(8,26,58,.35);color:#fff}
+.edu-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.edu-tab{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);color:#fff;
+  border-radius:999px;padding:9px 18px;font-weight:800;font-size:.96rem}
+.edu-tab.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a02;border-color:var(--gold)}
+.edu-panel{display:none;background:#fff;color:var(--ink);border-radius:18px;padding:20px}
+.edu-panel.on{display:block}
+.edu-panel h3{margin:0 0 6px;color:var(--navy);font-size:1.15rem;font-weight:900}
+.edu-panel .hint{color:var(--muted);margin:0 0 16px;line-height:1.8}
+.edu-result{font-family:"Cairo";font-weight:900;color:var(--navy);font-size:clamp(1.3rem,4vw,1.9rem);
+  background:var(--gold-soft);border:1px dashed var(--gold);border-radius:14px;padding:12px 18px;text-align:center;margin-top:16px}
+.edu-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.edu-field{display:flex;flex-direction:column;gap:6px;font-weight:800;color:var(--navy);font-size:.92rem}
+.edu-field input,.edu-field select{font-family:inherit;font-weight:700;font-size:1rem;color:var(--ink);
+  border:2px solid var(--line);border-radius:11px;padding:10px 12px;min-height:46px;background:#fff}
+.edu-field input{width:120px}
+.edu-btn{background:var(--navy);color:#fff;border:none;border-radius:11px;padding:0 18px;font-weight:800;min-height:46px}
+.edu-btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a02}
+input[type=range].edu-range{width:220px;accent-color:var(--gold);min-height:40px}
+.mult-wrap{overflow-x:auto;padding-bottom:6px}
+.mult-grid{display:grid;grid-template-columns:repeat(13,minmax(40px,1fr));gap:4px;min-width:600px;direction:ltr}
+.mult-grid button{border:1px solid var(--line);background:var(--bg);border-radius:8px;font-weight:700;
+  min-height:40px;font-size:.92rem;color:var(--ink);padding:0}
+.mult-grid button.head{background:var(--navy);color:var(--gold2);font-weight:900;cursor:default}
+.mult-grid button.hl{background:#f7ecd0;border-color:var(--gold)}
+.mult-grid button.pick{background:var(--gold);color:#231a02;font-weight:900;border-color:var(--gold)}
+.clock-flex{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.clock-svg{width:240px;height:240px;flex:none}
+.frac-bar{display:flex;gap:4px;margin:14px 0;direction:ltr}
+.frac-seg{flex:1;height:54px;border:2px solid var(--navy);border-radius:9px;background:#fff;transition:background .2s}
+.frac-seg.fill{background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.numline{position:relative;height:44px;margin-top:8px;direction:ltr}
+.numline .track{position:absolute;left:0;right:0;top:20px;height:4px;background:var(--navy);border-radius:2px}
+.numline .tick{position:absolute;top:12px;width:3px;height:20px;background:var(--navy)}
+.numline .tick span{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-weight:800;color:var(--navy)}
+.numline .marker{position:absolute;top:4px;width:22px;height:22px;margin-left:-11px;border-radius:50%;
+  background:var(--gold);border:3px solid var(--navy);transition:left .25s}
+.geo-flex{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.geo-svg{width:260px;height:200px;flex:none;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.split-card{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.split-head{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-weight:800;color:var(--navy)}
+.split-head button{margin-inline-start:auto;background:var(--bg);border:1px solid var(--line);border-radius:9px;
+  padding:0 14px;font-weight:800;color:var(--navy);min-height:36px}
+.split-board{display:block;width:100%;height:260px;touch-action:none;cursor:crosshair;background:
+  linear-gradient(#eef2fa 1px,transparent 1px),linear-gradient(90deg,#eef2fa 1px,transparent 1px),#fff;background-size:30px 30px}
+@media (max-width:700px){.split-grid{grid-template-columns:1fr}.edu{padding:12px}.edu-panel{padding:16px 14px}}
+
 @media (max-width:880px){
   .demo-grid{grid-template-columns:1fr}
   .steps,.features{grid-template-columns:1fr}
@@ -238,6 +288,7 @@ footer a{color:var(--navy);font-weight:800;direction:ltr;display:inline-block;pa
       <span>رفع يد فوري</span>
       <span>نجوم وتحفيز</span>
       <span>دخول الطالب بكود بس</span>
+      <span>أدوات تعليمية جاهزة جوه السبورة</span>
     </div>
   </div>
 </header>
@@ -307,6 +358,131 @@ footer a{color:var(--navy);font-weight:800;direction:ltr;display:inline-block;pa
               <button class="act-btn act-gold" id="raiseBtn">ارفع إيدك كطالب</button>
               <button class="act-btn act-navy" id="clearBoardsBtn">امسح سبورات الطلاب</button>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="eduTools">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>📚 أدوات تعليمية جوه السبورة</h2>
+      <p>جديد في سبورة لايف: مكتبة أدوات تفاعلية جاهزة لكل درس، المدرس يفتحها قدام طلابه من غير تحضير مسبق. جرّب كل أداة بنفسك:</p>
+      <div class="rule"></div>
+    </div>
+    <div class="edu">
+      <div class="edu-tabs" role="tablist">
+        <button class="edu-tab on" data-edu="mult">✖️ جدول الضرب</button>
+        <button class="edu-tab" data-edu="clock">🕐 ساعة تعليمية</button>
+        <button class="edu-tab" data-edu="units">🔄 تحويل وحدات</button>
+        <button class="edu-tab" data-edu="frac">🍕 كسور وخط أعداد</button>
+        <button class="edu-tab" data-edu="geo">📐 هندسة ومساحة ومحيط</button>
+        <button class="edu-tab" data-edu="split">🪟 سبورتين جنب بعض</button>
+      </div>
+
+      <div class="edu-panel on" id="edu-mult">
+        <h3>جدول ضرب تفاعلي ١٢×١٢</h3>
+        <p class="hint">دوس أي خانة: الصف والعمود بيتظللوا والناتج بيظهر كبير قدام الفصل — من غير حفظ أعمى.</p>
+        <div class="mult-wrap"><div class="mult-grid" id="multGrid"></div></div>
+        <div class="edu-result" id="multResult">٦ × ٦ = ٣٦</div>
+      </div>
+
+      <div class="edu-panel" id="edu-clock">
+        <h3>ساعة تعليمية بعقارب متحركة</h3>
+        <p class="hint">حرّك العقارب وعلّم قراءة الوقت بشكل حي قدام الفصل كله.</p>
+        <div class="clock-flex">
+          <svg class="clock-svg" viewBox="0 0 240 240" aria-label="ساعة تعليمية">
+            <circle cx="120" cy="120" r="112" fill="#fff" stroke="#081a3a" stroke-width="6"/>
+            <g id="clockNums" font-family="Cairo" font-weight="900" font-size="24" fill="#081a3a" text-anchor="middle"></g>
+            <line id="hourHand" x1="120" y1="120" x2="120" y2="66" stroke="#081a3a" stroke-width="9" stroke-linecap="round"/>
+            <line id="minHand" x1="120" y1="120" x2="120" y2="42" stroke="#c9a227" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="120" cy="120" r="9" fill="#c9a227" stroke="#081a3a" stroke-width="3"/>
+          </svg>
+          <div>
+            <div class="edu-row">
+              <label class="edu-field">الساعات <input type="range" class="edu-range" id="clockH" min="0" max="11" value="10"></label>
+              <label class="edu-field">الدقائق <input type="range" class="edu-range" id="clockM" min="0" max="59" value="10"></label>
+            </div>
+            <div class="edu-row" style="margin-top:14px">
+              <button class="edu-btn" data-addmin="5">+٥ دقائق</button>
+              <button class="edu-btn" data-addmin="15">+ربع ساعة</button>
+              <button class="edu-btn" data-addmin="30">+نص ساعة</button>
+              <button class="edu-btn gold" data-addmin="60">+ساعة</button>
+            </div>
+            <div class="edu-result" id="clockResult" dir="ltr">10:10</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-panel" id="edu-units">
+        <h3>تحويل وحدات فوري</h3>
+        <p class="hint">طول وكتلة وزمن ومساحة — اكتب الرقم والنتيجة بتظهر فورًا على السبورة.</p>
+        <div class="edu-row">
+          <label class="edu-field">النوع
+            <select id="unitCat">
+              <option value="length">طول</option><option value="mass">كتلة</option>
+              <option value="time">زمن</option><option value="area">مساحة</option>
+            </select></label>
+          <label class="edu-field">القيمة <input type="number" id="unitVal" value="100" min="0" step="any"></label>
+          <label class="edu-field">من <select id="unitFrom"></select></label>
+          <label class="edu-field">إلى <select id="unitTo"></select></label>
+        </div>
+        <div class="edu-result" id="unitResult"></div>
+      </div>
+
+      <div class="edu-panel" id="edu-frac">
+        <h3>كسور وخط أعداد</h3>
+        <p class="hint">غيّر البسط والمقام: الشريط بيتلوّن، والكسر بيتبسّط، ومكانه بيظهر على خط الأعداد.</p>
+        <div class="edu-row">
+          <label class="edu-field">البسط <input type="range" class="edu-range" id="fracN" min="0" max="12" value="3"></label>
+          <label class="edu-field">المقام <input type="range" class="edu-range" id="fracD" min="1" max="12" value="4"></label>
+        </div>
+        <div class="frac-bar" id="fracBar"></div>
+        <div class="numline"><div class="track"></div>
+          <div class="tick" style="left:0%"><span>٠</span></div>
+          <div class="tick" style="left:50%"><span>١</span></div>
+          <div class="tick" style="left:100%"><span>٢</span></div>
+          <div class="marker" id="fracMarker"></div>
+        </div>
+        <div class="edu-result" id="fracResult"></div>
+      </div>
+
+      <div class="edu-panel" id="edu-geo">
+        <h3>هندسة ومساحة ومحيط</h3>
+        <p class="hint">اختر الشكل وغيّر أبعاده: الرسم والقانون والنتيجة بيتحدثوا في نفس اللحظة.</p>
+        <div class="geo-flex">
+          <svg class="geo-svg" viewBox="0 0 260 200" aria-label="شكل هندسي">
+            <g id="geoShape"></g>
+            <text id="geoLabel" x="130" y="188" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="15" fill="#081a3a"></text>
+          </svg>
+          <div>
+            <div class="edu-row">
+              <label class="edu-field">الشكل
+                <select id="geoKind">
+                  <option value="rect">مستطيل</option><option value="square">مربع</option>
+                  <option value="tri">مثلث</option><option value="circle">دائرة</option>
+                </select></label>
+              <label class="edu-field"><span id="geoALabel">الطول</span> <input type="number" id="geoA" value="8" min="1" step="any"></label>
+              <label class="edu-field" id="geoBWrap"><span id="geoBLabel">العرض</span> <input type="number" id="geoB" value="5" min="1" step="any"></label>
+            </div>
+            <div class="edu-result" id="geoResult"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-panel" id="edu-split">
+        <h3>سبورتين جنب بعض</h3>
+        <p class="hint">اشرح على سبورة واكتب على التانية في نفس الصفحة — زي الرسم جنب الشرح. ارسم على أي واحدة فيهم:</p>
+        <div class="split-grid">
+          <div class="split-card">
+            <div class="split-head">السبورة الأولى <button data-clear-split="splitA">مسح</button></div>
+            <canvas class="split-board" id="splitA" aria-label="السبورة الأولى"></canvas>
+          </div>
+          <div class="split-card">
+            <div class="split-head">السبورة التانية <button data-clear-split="splitB">مسح</button></div>
+            <canvas class="split-board" id="splitB" aria-label="السبورة التانية"></canvas>
           </div>
         </div>
       </div>
@@ -693,6 +869,191 @@ document.getElementById('quizNext').addEventListener('click',function(){
   next.onclick=function(){ qi=0; score=0; next.onclick=null; renderQuiz(); };
 });
 renderQuiz();
+
+/* ---------- Educational tools ---------- */
+var ARD='٠١٢٣٤٥٦٧٨٩';
+function arNum(n){ return String(n).replace(/\d/g,function(d){return ARD[d];}); }
+function fmt(n){ var d=(n!==0&&Math.abs(n)<0.01)?10000:100;
+  var s=(Math.round(n*d)/d).toString(); return arNum(s); }
+document.querySelectorAll('.edu-tab').forEach(function(tab){
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.edu-tab').forEach(function(t){t.classList.remove('on');});
+    document.querySelectorAll('.edu-panel').forEach(function(p){p.classList.remove('on');});
+    tab.classList.add('on');
+    document.getElementById('edu-'+tab.dataset.edu).classList.add('on');
+    if(tab.dataset.edu==='split'){ sizeSplit(); }
+  });
+});
+
+/* Multiplication table */
+(function(){
+  var grid=document.getElementById('multGrid'), res=document.getElementById('multResult'), cells={};
+  function head(txt){ var b=document.createElement('button'); b.className='head'; b.textContent=arNum(txt); b.disabled=true; grid.appendChild(b); }
+  head('×'); for(var c=1;c<=12;c++) head(c);
+  for(var r=1;r<=12;r++){ head(r);
+    for(var c2=1;c2<=12;c2++){ (function(r,c){
+      var b=document.createElement('button'); b.textContent=arNum(r*c); b.dataset.r=r; b.dataset.c=c;
+      b.addEventListener('click',function(){ pick(r,c); });
+      grid.appendChild(b); cells[r+','+c]=b;
+    })(r,c2); }
+  }
+  function pick(r,c){
+    Object.keys(cells).forEach(function(k){ var b=cells[k];
+      b.classList.toggle('hl', +b.dataset.r===r || +b.dataset.c===c);
+      b.classList.toggle('pick', +b.dataset.r===r && +b.dataset.c===c); });
+    res.textContent=arNum(r)+' × '+arNum(c)+' = '+arNum(r*c);
+  }
+  pick(6,6);
+})();
+
+/* Educational clock */
+(function(){
+  var nums=document.getElementById('clockNums');
+  for(var i=1;i<=12;i++){ var a=(i*30-90)*Math.PI/180;
+    var t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x',120+88*Math.cos(a)); t.setAttribute('y',120+88*Math.sin(a)+8);
+    t.textContent=arNum(i); nums.appendChild(t); }
+  var H=document.getElementById('clockH'), M=document.getElementById('clockM');
+  function draw(){
+    var h=+H.value, m=+M.value;
+    document.getElementById('hourHand').setAttribute('transform','rotate('+((h%12)*30+m*0.5)+' 120 120)');
+    document.getElementById('minHand').setAttribute('transform','rotate('+(m*6)+' 120 120)');
+    var dh=h===0?12:h;
+    document.getElementById('clockResult').textContent=dh+':'+(m<10?'0':'')+m;
+  }
+  H.addEventListener('input',draw); M.addEventListener('input',draw);
+  document.querySelectorAll('[data-addmin]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var total=(+H.value)*60+(+M.value)+(+b.dataset.addmin);
+      H.value=Math.floor(total/60)%12; M.value=total%60; draw();
+    });
+  });
+  draw();
+})();
+
+/* Unit conversion */
+(function(){
+  var UNITS={
+    length:{'مليمتر':0.001,'سنتيمتر':0.01,'متر':1,'كيلومتر':1000},
+    mass:{'جرام':0.001,'كيلوجرام':1,'طن':1000},
+    time:{'ثانية':1,'دقيقة':60,'ساعة':3600,'يوم':86400},
+    area:{'متر مربع':1,'فدان':4200,'هكتار':10000,'كيلومتر مربع':1000000}
+  };
+  var cat=document.getElementById('unitCat'), val=document.getElementById('unitVal'),
+      from=document.getElementById('unitFrom'), to=document.getElementById('unitTo'),
+      res=document.getElementById('unitResult');
+  function fill(){
+    var names=Object.keys(UNITS[cat.value]);
+    [from,to].forEach(function(sel){ sel.innerHTML='';
+      names.forEach(function(n){ var o=document.createElement('option'); o.value=n; o.textContent=n; sel.appendChild(o); }); });
+    from.selectedIndex=cat.value==='length'?1:0;
+    to.selectedIndex=cat.value==='length'?2:1;
+    calc();
+  }
+  function calc(){
+    var v=parseFloat(val.value)||0, u=UNITS[cat.value];
+    var out=v*u[from.value]/u[to.value];
+    res.textContent=fmt(v)+' '+from.value+' = '+fmt(out)+' '+to.value;
+  }
+  cat.addEventListener('change',fill);
+  [val,from,to].forEach(function(el){ el.addEventListener('input',calc); el.addEventListener('change',calc); });
+  fill();
+})();
+
+/* Fractions & number line */
+(function(){
+  var N=document.getElementById('fracN'), D=document.getElementById('fracD'),
+      bar=document.getElementById('fracBar'), res=document.getElementById('fracResult'),
+      marker=document.getElementById('fracMarker');
+  function gcd(a,b){ return b?gcd(b,a%b):a; }
+  function draw(){
+    var n=+N.value, d=+D.value;
+    bar.innerHTML='';
+    var segs=Math.max(d, n<=d?d:d*2);
+    for(var i=0;i<segs;i++){ var s=document.createElement('div');
+      s.className='frac-seg'+(i<n?' fill':''); bar.appendChild(s); }
+    var g=gcd(n,d)||1, val=n/d;
+    res.textContent=arNum(n)+'/'+arNum(d)+' = '+arNum(n/g)+'/'+arNum(d/g)+
+      '  •  '+fmt(Math.round(val*1000)/10)+'٪';
+    marker.style.left=Math.min(val/2*100,100)+'%';
+  }
+  N.addEventListener('input',draw); D.addEventListener('input',draw); draw();
+})();
+
+/* Geometry */
+(function(){
+  var kind=document.getElementById('geoKind'), A=document.getElementById('geoA'), B=document.getElementById('geoB'),
+      res=document.getElementById('geoResult'), shape=document.getElementById('geoShape'),
+      label=document.getElementById('geoLabel');
+  var NS='http://www.w3.org/2000/svg';
+  function el(name,attrs){ var e=document.createElementNS(NS,name);
+    Object.keys(attrs).forEach(function(k){ e.setAttribute(k,attrs[k]); }); return e; }
+  function draw(){
+    var a=Math.max(parseFloat(A.value)||0,0), b=Math.max(parseFloat(B.value)||0,0), k=kind.value;
+    document.getElementById('geoBWrap').style.display=(k==='square'||k==='circle')?'none':'';
+    document.getElementById('geoALabel').textContent=
+      k==='rect'?'الطول':k==='square'?'طول الضلع':k==='tri'?'القاعدة':'نصف القطر';
+    document.getElementById('geoBLabel').textContent=k==='tri'?'الارتفاع':'العرض';
+    shape.innerHTML='';
+    var scale=Math.min(190/Math.max(a,1),130/Math.max(k==='circle'?a*2:b,1),22);
+    var w=a*scale, h=(k==='circle'?a*2:b)*scale, x=130-w/2, y=92-h/2, area, per, formula;
+    var style={fill:'rgba(201,162,39,.28)',stroke:'#081a3a','stroke-width':4,'stroke-linejoin':'round'};
+    if(k==='rect'||k==='square'){ if(k==='square'){h=w;y=92-h/2;}
+      var r=el('rect',Object.assign({x:x,y:y,width:w,height:h,rx:6},style)); shape.appendChild(r);
+      area=k==='square'?a*a:a*b; per=k==='square'?4*a:2*(a+b);
+      formula=k==='square'?'المساحة = الضلع × الضلع':'المساحة = الطول × العرض';
+      label.textContent=fmt(a)+(k==='rect'?' × '+fmt(b):'');
+    } else if(k==='tri'){
+      var p=el('polygon',Object.assign({points:(130-w/2)+','+(92+h/2)+' '+(130+w/2)+','+(92+h/2)+' 130,'+(92-h/2)},style));
+      shape.appendChild(p);
+      var side=Math.sqrt((a/2)*(a/2)+b*b);
+      area=a*b/2; per=a+2*side; formula='المساحة = ½ × القاعدة × الارتفاع';
+      label.textContent='القاعدة '+fmt(a)+' • الارتفاع '+fmt(b);
+    } else {
+      var c=el('circle',Object.assign({cx:130,cy:92,r:Math.max(w/2,4)},style)); shape.appendChild(c);
+      shape.appendChild(el('line',{x1:130,y1:92,x2:130+w/2,y2:92,stroke:'#c9a227','stroke-width':4}));
+      area=Math.PI*a*a; per=2*Math.PI*a; formula='المساحة = ط × نق²';
+      label.textContent='نق = '+fmt(a);
+    }
+    res.textContent=formula+'  •  المساحة = '+fmt(area)+'  •  المحيط = '+fmt(per);
+  }
+  [kind,A,B].forEach(function(e){ e.addEventListener('input',draw); e.addEventListener('change',draw); });
+  draw();
+})();
+
+/* Two boards side by side */
+var splitBoards=[];
+function sizeSplit(){
+  splitBoards.forEach(function(cv){
+    var r=cv.getBoundingClientRect(); if(r.width<10) return;
+    var dpr=window.devicePixelRatio||1;
+    if(cv.width!==Math.round(r.width*dpr)){
+      var old=document.createElement('canvas'); old.width=cv.width; old.height=cv.height;
+      if(cv.width) old.getContext('2d').drawImage(cv,0,0);
+      cv.width=r.width*dpr; cv.height=r.height*dpr;
+      var ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
+      if(old.width) ctx.drawImage(old,0,0,r.width,r.height);
+    }
+  });
+}
+['splitA','splitB'].forEach(function(id){
+  var cv=document.getElementById(id); splitBoards.push(cv);
+  var drawing=false,last=null;
+  function pos(e){ var r=cv.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
+  cv.addEventListener('pointerdown',function(e){ drawing=true; last=pos(e); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove',function(e){ if(!drawing) return;
+    var p=pos(e), ctx=cv.getContext('2d');
+    ctx.strokeStyle='#123a7d'; ctx.lineWidth=3.5; ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; });
+  ['pointerup','pointercancel'].forEach(function(ev){ cv.addEventListener(ev,function(){drawing=false;}); });
+});
+document.querySelectorAll('[data-clear-split]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var cv=document.getElementById(b.dataset.clearSplit);
+    cv.getContext('2d').clearRect(0,0,cv.width,cv.height);
+  });
+});
+window.addEventListener('resize',sizeSplit);
 })();
 </script>
 </body>
